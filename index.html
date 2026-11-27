@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Developer Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500;600;700;900&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <span class="brand-mark">◯◯◯◯</span>
+      <span class="brand-tag">GAME DEVELOPER</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">自己紹介</a>
+      <a href="#works">制作作品</a>
+      <a href="#contact">連絡先</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="メニューを開く">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu">
+    <a href="#about">自己紹介</a>
+    <a href="#works">制作作品</a>
+    <a href="#contact">連絡先</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ============== HERO (代表作を即見せる) ============== -->
+  <section id="top" class="hero section-pad">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Featured Work</span>
+        <p class="hero-kicker">◯◯◯◯ のゲーム制作ポートフォリオ／代表作</p>
+        <h1 class="hero-title">JUST PARRY</h1>
+        <p class="hero-copy">敵の攻撃やトラップをパリィしながら自動で走り続ける、3Dのパリィ×ランアクション。</p>
+        <div class="hero-tags">
+          <span class="tag">3D</span>
+          <span class="tag">パリィ × ランアクション</span>
+        </div>
+        <div class="hero-cta-row">
+          <a class="btn btn-primary" href="#jp-work">JUST PARRYを見る</a>
+          <a class="btn btn-ghost" href="#works">ほかの作品も見る</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="images/just-parry.png" alt="JUST PARRY コンセプトビジュアル">
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== ABOUT (自己紹介) ============== -->
+  <section id="about" class="section-pad">
+    <div class="wrap">
+      <span class="eyebrow">About</span>
+      <h2 class="section-title">自己紹介</h2>
+
+      <div class="about-grid">
+        <img class="avatar" src="images/profile.png" alt="プロフィール写真（準備中）">
+        <div>
+          <p class="profile-name">◯◯◯◯</p>
+          <p class="profile-role">ゲームプログラマー／個人でゲームを制作</p>
+          <p class="profile-bio">
+            企画からプログラム、素材収集まで、ゲーム作りの全工程を1人で担当しています。
+            この1年だけでも複数本のゲームを個人開発してきました。
+            全作品共通でC++・DirectX11を使用しています。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== WORKS (制作作品) ============== -->
+  <section id="works" class="section-pad alt-bg">
+    <div class="wrap">
+      <span class="eyebrow">Works</span>
+      <h2 class="section-title">制作作品</h2>
+
+      <div class="work-list">
+
+        <!-- ---- Work 1 (Featured, 3D) ---- -->
+        <article class="work-card work-card--featured" id="jp-work">
+          <div class="work-media">
+            <img src="images/just-parry-1.png" alt="JUST PARRY スクリーンショット1">
+            <img src="images/just-parry-2.png" alt="JUST PARRY スクリーンショット2">
+            <img src="images/just-parry-3.png" alt="JUST PARRY スクリーンショット3">
+          </div>
+          <div class="work-body">
+            <div class="work-head">
+              <h3>JUST PARRY</h3>
+              <span class="genre-pill genre-pill--accent">パリィ × ランアクション</span>
+              <span class="featured-tag">FEATURED ｜ 3D</span>
+            </div>
+            <p class="work-desc">敵の攻撃やトラップをパリィしながら自動で走り続ける、3Dのパリィ×ランアクション。</p>
+            <dl class="work-meta">
+              <div>
+                <dt>制作期間・人数</dt>
+                <dd>2026年7月〜／個人開発（1人）</dd>
+              </div>
+              <div>
+                <dt>担当範囲</dt>
+                <dd>企画・プログラム・素材収集（個人開発）</dd>
+              </div>
+              <div>
+                <dt>使った技術</dt>
+                <dd class="tech-tags">
+                  <span class="tech-tag tech-tag--todo">使用ライブラリを記入（例：ImGui）</span>
+                </dd>
+              </div>
+              <div class="work-meta-full">
+                <dt>工夫したところ</dt>
+                <dd>パリィの当たり判定とタイミング調整が一番苦労した部分で、プレイしていて気持ちいい手触りになるよう何度も調整しています。</dd>
+              </div>
+              <div class="work-meta-full">
+                <dt>リンク</dt>
+                <dd class="tech-tags">
+                  <span class="tech-tag tech-tag--todo">GitHub：準備中</span>
+                  <span class="tech-tag tech-tag--todo">プレイ：準備中</span>
+                </dd>
+              </div>
+            </dl>
+            <div class="video-embed" data-youtube-id="">
+              <div class="video-placeholder">
+                動画準備中<br><span>この動画エリアの data-youtube-id=&quot;&quot; にYouTube動画IDを入力すると、ここに動画が表示されます。</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ---- Work 2 (2.5D) ---- -->
+        <article class="work-card">
+          <div class="work-media">
+            <img src="images/action-untitled-1.png" alt="WILDERNESS SIEGE スクリーンショット1">
+            <img src="images/action-untitled-2.png" alt="WILDERNESS SIEGE スクリーンショット2">
+            <img src="images/action-untitled-3.png" alt="WILDERNESS SIEGE スクリーンショット3">
+          </div>
+          <div class="work-body">
+            <div class="work-head">
+              <h3>WILDERNESS SIEGE</h3>
+              <span class="genre-pill">2.5Dアクション</span>
+            </div>
+            <p class="work-desc">2.5Dのアクションゲーム。</p>
+            <dl class="work-meta">
+              <div>
+                <dt>制作期間・人数</dt>
+                <dd class="meta-todo">制作期間・人数を記入</dd>
+              </div>
+              <div>
+                <dt>担当範囲</dt>
+                <dd>企画・プログラム・素材収集</dd>
+              </div>
+              <div>
+                <dt>使った技術</dt>
+                <dd class="tech-tags">
+                  <span class="tech-tag tech-tag--todo">使用ライブラリを記入（例：ImGui）</span>
+                </dd>
+              </div>
+              <div class="work-meta-full">
+                <dt>工夫したところ</dt>
+                <dd class="meta-todo">工夫した点を記入</dd>
+              </div>
+              <div class="work-meta-full">
+                <dt>リンク</dt>
+                <dd class="tech-tags">
+                  <span class="tech-tag tech-tag--todo">GitHub：準備中</span>
+                  <span class="tech-tag tech-tag--todo">プレイ：準備中</span>
+                </dd>
+              </div>
+            </dl>
+            <div class="video-embed" data-youtube-id="">
+              <div class="video-placeholder">
+                動画準備中<br><span>この動画エリアの data-youtube-id=&quot;&quot; にYouTube動画IDを入力すると、ここに動画が表示されます。</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ---- Work 3 (2D) ---- -->
+        <article class="work-card">
+          <div class="work-media">
+            <img src="images/space-blitz-1.png" alt="SPACE BLITZ スクリーンショット1">
+            <img src="images/space-blitz-2.png" alt="SPACE BLITZ スクリーンショット2">
+            <img src="images/space-blitz-3.png" alt="SPACE BLITZ スクリーンショット3">
+          </div>
+          <div class="work-body">
+            <div class="work-head">
+              <h3>SPACE BLITZ</h3>
+              <span class="genre-pill">2Dシューティング</span>
+            </div>
+            <p class="work-desc">スピード感のある2Dシューティングゲーム。</p>
+            <dl class="work-meta">
+              <div>
+                <dt>制作期間・人数</dt>
+                <dd class="meta-todo">制作期間・人数を記入</dd>
+              </div>
+              <div>
+                <dt>担当範囲</dt>
+                <dd>企画・プログラム・素材収集</dd>
+              </div>
+              <div>
+                <dt>使った技術</dt>
+                <dd class="tech-tags">
+                  <span class="tech-tag tech-tag--todo">使用ライブラリを記入（例：ImGui）</span>
+                </dd>
+              </div>
+              <div class="work-meta-full">
+                <dt>工夫したところ</dt>
+                <dd>ボスの弾幕に、決まった方向へ飛ぶ固定弾とプレイヤーを狙う誘導弾を組み合わせることで、安全地帯にとどまったまま戦えないように工夫しました。</dd>
+              </div>
+              <div class="work-meta-full">
+                <dt>リンク</dt>
+                <dd class="tech-tags">
+                  <span class="tech-tag tech-tag--todo">GitHub：準備中</span>
+                  <span class="tech-tag tech-tag--todo">プレイ：準備中</span>
+                </dd>
+              </div>
+            </dl>
+            <div class="video-embed" data-youtube-id="">
+              <div class="video-placeholder">
+                動画準備中<br><span>この動画エリアの data-youtube-id=&quot;&quot; にYouTube動画IDを入力すると、ここに動画が表示されます。</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== CONTACT (連絡先) ============== -->
+  <section id="contact" class="section-pad">
+    <div class="wrap">
+      <span class="eyebrow">Contact</span>
+      <h2 class="section-title">連絡先</h2>
+      <p class="section-lede">お気軽にご連絡ください。</p>
+
+      <div class="contact-grid">
+        <div class="card contact-card">
+          <h3>メール</h3>
+          <p class="contact-value">example@example.com</p>
+          <p class="work-note">※ 実際のメールアドレスに書き換えてください。</p>
+        </div>
+        <div class="card contact-card">
+          <h3>SNS</h3>
+          <div class="sns-row">
+            <span class="sns-badge" aria-label="X（準備中）">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </span>
+            <span class="sns-badge" aria-label="GitHub（準備中）">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86v2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2z" fill="currentColor"/></svg>
+            </span>
+            <span class="sns-note">SNSアカウントは準備中です。</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Game Developer Portfolio</span>
+    <a href="#top">ページトップへ</a>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
