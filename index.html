@@ -6,7 +6,7 @@
 <title>Game Developer Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500;600;700;900&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500;600;700;900&family=Noto+Sans+JP:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,7 +14,7 @@
 <header class="site-nav">
   <div class="wrap">
     <a class="brand" href="#top">
-      <span class="brand-mark">◯◯◯◯</span>
+      <span class="brand-mark">須田陽士郎</span>
       <span class="brand-tag">GAME DEVELOPER</span>
     </a>
     <nav class="nav-links" id="navLinks">
@@ -35,25 +35,14 @@
 
 <main>
 
-  <!-- ============== HERO (代表作を即見せる) ============== -->
+  <!-- ============== HERO (タイトルページ) ============== -->
   <section id="top" class="hero section-pad">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="eyebrow">Featured Work</span>
-        <p class="hero-kicker">◯◯◯◯ のゲーム制作ポートフォリオ／代表作</p>
-        <h1 class="hero-title">JUST PARRY</h1>
-        <p class="hero-copy">敵の攻撃やトラップをパリィしながら自動で走り続ける、3Dのパリィ×ランアクション。</p>
-        <div class="hero-tags">
-          <span class="tag">3D</span>
-          <span class="tag">パリィ × ランアクション</span>
-        </div>
-        <div class="hero-cta-row">
-          <a class="btn btn-primary" href="#jp-work">JUST PARRYを見る</a>
-          <a class="btn btn-ghost" href="#works">ほかの作品も見る</a>
-        </div>
-      </div>
-      <div class="hero-visual">
-        <img src="images/just-parry.png" alt="JUST PARRY コンセプトビジュアル">
+    <div class="wrap">
+      <span class="eyebrow">Portfolio</span>
+      <h1 class="hero-title">ゲームプログラマー志望ポートフォリオ</h1>
+      <p class="hero-affiliation">神戸電子専門学校　ゲームエンジニア学科　須田陽士郎</p>
+      <div class="hero-cta-row">
+        <a class="btn btn-primary" href="#works">制作作品を見る</a>
       </div>
     </div>
   </section>
@@ -67,7 +56,7 @@
       <div class="about-grid">
         <img class="avatar" src="images/profile.png" alt="プロフィール写真（準備中）">
         <div>
-          <p class="profile-name">◯◯◯◯</p>
+          <p class="profile-name">須田陽士郎</p>
           <p class="profile-role">ゲームプログラマー／個人でゲームを制作</p>
           <p class="profile-bio">
             企画からプログラム、素材収集まで、ゲーム作りの全工程を1人で担当しています。
@@ -87,7 +76,7 @@
 
       <div class="work-list">
 
-        <!-- ---- Work 1 (Featured, 3D) ---- -->
+        <!-- ---- Work 1 (3D) ---- -->
         <article class="work-card work-card--featured" id="jp-work">
           <div class="work-media">
             <img src="images/just-parry-1.png" alt="JUST PARRY スクリーンショット1">
@@ -98,7 +87,7 @@
             <div class="work-head">
               <h3>JUST PARRY</h3>
               <span class="genre-pill genre-pill--accent">パリィ × ランアクション</span>
-              <span class="featured-tag">FEATURED ｜ 3D</span>
+              <span class="featured-tag">3D</span>
             </div>
             <p class="work-desc">敵の攻撃やトラップをパリィしながら自動で走り続ける、3Dのパリィ×ランアクション。</p>
             <dl class="work-meta">
@@ -118,7 +107,7 @@
               </div>
               <div class="work-meta-full">
                 <dt>工夫したところ</dt>
-                <dd>パリィの当たり判定とタイミング調整が一番苦労した部分で、プレイしていて気持ちいい手触りになるよう何度も調整しています。</dd>
+                <dd>パリィは判定がシビアで、予兆がないと初見では対応できません。敵の攻撃はモーションから予兆を出しやすい一方、動かないトラップには同じ方法が使えず苦労しました。当初は「距離÷速度」で予兆のタイミングを算出していましたが、パリィで吹き飛んだ際の速度変化に対応できず破綻したため、実際の移動処理を先読みで空回しして未来位置を記録する方式に変更し、安定した予兆表示を実現しています。</dd>
               </div>
               <div class="work-meta-full">
                 <dt>リンク</dt>
@@ -128,103 +117,7 @@
                 </dd>
               </div>
             </dl>
-            <div class="video-embed" data-youtube-id="">
-              <div class="video-placeholder">
-                動画準備中<br><span>この動画エリアの data-youtube-id=&quot;&quot; にYouTube動画IDを入力すると、ここに動画が表示されます。</span>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- ---- Work 2 (2.5D) ---- -->
-        <article class="work-card">
-          <div class="work-media">
-            <img src="images/action-untitled-1.png" alt="WILDERNESS SIEGE スクリーンショット1">
-            <img src="images/action-untitled-2.png" alt="WILDERNESS SIEGE スクリーンショット2">
-            <img src="images/action-untitled-3.png" alt="WILDERNESS SIEGE スクリーンショット3">
-          </div>
-          <div class="work-body">
-            <div class="work-head">
-              <h3>WILDERNESS SIEGE</h3>
-              <span class="genre-pill">2.5Dアクション</span>
-            </div>
-            <p class="work-desc">2.5Dのアクションゲーム。</p>
-            <dl class="work-meta">
-              <div>
-                <dt>制作期間・人数</dt>
-                <dd class="meta-todo">制作期間・人数を記入</dd>
-              </div>
-              <div>
-                <dt>担当範囲</dt>
-                <dd>企画・プログラム・素材収集</dd>
-              </div>
-              <div>
-                <dt>使った技術</dt>
-                <dd class="tech-tags">
-                  <span class="tech-tag tech-tag--todo">使用ライブラリを記入（例：ImGui）</span>
-                </dd>
-              </div>
-              <div class="work-meta-full">
-                <dt>工夫したところ</dt>
-                <dd class="meta-todo">工夫した点を記入</dd>
-              </div>
-              <div class="work-meta-full">
-                <dt>リンク</dt>
-                <dd class="tech-tags">
-                  <span class="tech-tag tech-tag--todo">GitHub：準備中</span>
-                  <span class="tech-tag tech-tag--todo">プレイ：準備中</span>
-                </dd>
-              </div>
-            </dl>
-            <div class="video-embed" data-youtube-id="">
-              <div class="video-placeholder">
-                動画準備中<br><span>この動画エリアの data-youtube-id=&quot;&quot; にYouTube動画IDを入力すると、ここに動画が表示されます。</span>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- ---- Work 3 (2D) ---- -->
-        <article class="work-card">
-          <div class="work-media">
-            <img src="images/space-blitz-1.png" alt="SPACE BLITZ スクリーンショット1">
-            <img src="images/space-blitz-2.png" alt="SPACE BLITZ スクリーンショット2">
-            <img src="images/space-blitz-3.png" alt="SPACE BLITZ スクリーンショット3">
-          </div>
-          <div class="work-body">
-            <div class="work-head">
-              <h3>SPACE BLITZ</h3>
-              <span class="genre-pill">2Dシューティング</span>
-            </div>
-            <p class="work-desc">スピード感のある2Dシューティングゲーム。</p>
-            <dl class="work-meta">
-              <div>
-                <dt>制作期間・人数</dt>
-                <dd class="meta-todo">制作期間・人数を記入</dd>
-              </div>
-              <div>
-                <dt>担当範囲</dt>
-                <dd>企画・プログラム・素材収集</dd>
-              </div>
-              <div>
-                <dt>使った技術</dt>
-                <dd class="tech-tags">
-                  <span class="tech-tag tech-tag--todo">使用ライブラリを記入（例：ImGui）</span>
-                </dd>
-              </div>
-              <div class="work-meta-full">
-                <dt>工夫したところ</dt>
-                <dd>ボスの弾幕に、決まった方向へ飛ぶ固定弾とプレイヤーを狙う誘導弾を組み合わせることで、安全地帯にとどまったまま戦えないように工夫しました。</dd>
-              </div>
-              <div class="work-meta-full">
-                <dt>リンク</dt>
-                <dd class="tech-tags">
-                  <span class="tech-tag tech-tag--todo">GitHub：準備中</span>
-                  <span class="tech-tag tech-tag--todo">プレイ：準備中</span>
-                </dd>
-              </div>
-            </dl>
-            <div class="video-embed" data-youtube-id="">
+            <div class="video-embed" data-youtube-id="Ic7tWnF52qM">
               <div class="video-placeholder">
                 動画準備中<br><span>この動画エリアの data-youtube-id=&quot;&quot; にYouTube動画IDを入力すると、ここに動画が表示されます。</span>
               </div>
