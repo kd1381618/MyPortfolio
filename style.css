@@ -106,20 +106,6 @@ button { font-family: inherit; }
   margin-top: 18px; font-family: var(--font-mono); font-size: 0.92rem; font-weight: 500;
   color: var(--accent-2); letter-spacing: 0.04em;
 }
-.hero-cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-
-.btn {
-  display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 8px;
-  font-weight: 700; font-size: 0.92rem; text-decoration: none; border: 1px solid transparent; cursor: pointer;
-  transition: transform 0.12s ease, filter 0.15s ease, box-shadow 0.15s ease;
-  font-family: var(--font-mono); letter-spacing: 0.03em;
-}
-.btn:active { transform: translateY(1px); }
-.btn-primary { background: var(--accent); color: #fff; box-shadow: 0 0 0 rgba(255, 69, 103, 0); }
-.btn-primary:hover { filter: brightness(1.1); box-shadow: 0 0 24px rgba(255, 69, 103, 0.55); }
-.btn-ghost { background: transparent; border-color: var(--line); color: var(--fg); }
-.btn-ghost:hover { border-color: var(--accent-2); color: var(--accent-2); }
-
 /* ---------- works ---------- */
 .work-list { display: flex; flex-direction: column; gap: 22px; margin-top: 32px; }
 .work-card {
