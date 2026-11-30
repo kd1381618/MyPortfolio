@@ -20,7 +20,7 @@
     <nav class="nav-links" id="navLinks">
       <a href="#about">自己紹介</a>
       <a href="#works">制作作品</a>
-      <a href="#contact">連絡先</a>
+      <a href="#tech">技術解説</a>
     </nav>
     <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="メニューを開く">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -29,7 +29,7 @@
   <nav class="mobile-menu" id="mobileMenu">
     <a href="#about">自己紹介</a>
     <a href="#works">制作作品</a>
-    <a href="#contact">連絡先</a>
+    <a href="#tech">技術解説</a>
   </nav>
 </header>
 
@@ -54,16 +54,13 @@
       <h2 class="section-title">自己紹介</h2>
 
       <div class="about-grid">
-        <img class="avatar" src="images/profile.png" alt="プロフィール写真（準備中）">
-        <div>
-          <p class="profile-name">須田陽士郎</p>
-          <p class="profile-role">ゲームプログラマー／個人でゲームを制作</p>
-          <p class="profile-bio">
-            企画からプログラム、素材収集まで、ゲーム作りの全工程を1人で担当しています。
-            この1年だけでも複数本のゲームを個人開発してきました。
-            全作品共通でC++・DirectX11を使用しています。
-          </p>
-        </div>
+        <p class="profile-name">須田陽士郎</p>
+        <p class="profile-role">ゲームプログラマー／個人でゲームを制作</p>
+        <p class="profile-bio">
+          企画からプログラム、素材収集まで、ゲーム作りの全工程を1人で担当しています。
+          この1年だけでも複数本のゲームを個人開発してきました。
+          全作品共通でC++・DirectX11を使用しています。
+        </p>
       </div>
     </div>
   </section>
@@ -99,15 +96,9 @@
                 <dt>担当範囲</dt>
                 <dd>企画・プログラム・素材収集（個人開発）</dd>
               </div>
-              <div>
-                <dt>使った技術</dt>
-                <dd class="tech-tags">
-                  <span class="tech-tag tech-tag--todo">使用ライブラリを記入（例：ImGui）</span>
-                </dd>
-              </div>
               <div class="work-meta-full">
                 <dt>工夫したところ</dt>
-                <dd>パリィは判定がシビアで、予兆がないと初見では対応できません。敵の攻撃はモーションから予兆を出しやすい一方、動かないトラップには同じ方法が使えず苦労しました。当初は「距離÷速度」で予兆のタイミングを算出していましたが、パリィで吹き飛んだ際の速度変化に対応できず破綻したため、実際の移動処理を先読みで空回しして未来位置を記録する方式に変更し、安定した予兆表示を実現しています。</dd>
+                <dd>パリィは判定がシビアで、予兆がないと初見では対応できません。動かないトラップにも未来位置予測で安定した予兆を出せるようにしています（<a href="#tech">詳細は技術解説を参照</a>）。</dd>
               </div>
               <div class="work-meta-full">
                 <dt>リンク</dt>
@@ -129,32 +120,143 @@
     </div>
   </section>
 
-  <!-- ============== CONTACT (連絡先) ============== -->
-  <section id="contact" class="section-pad">
+  <!-- ============== TECH (技術解説) ============== -->
+  <section id="tech" class="section-pad">
     <div class="wrap">
-      <span class="eyebrow">Contact</span>
-      <h2 class="section-title">連絡先</h2>
-      <p class="section-lede">お気軽にご連絡ください。</p>
+      <span class="eyebrow">Technical</span>
+      <h2 class="section-title">技術解説</h2>
 
-      <div class="contact-grid">
-        <div class="card contact-card">
-          <h3>メール</h3>
-          <p class="contact-value">example@example.com</p>
-          <p class="work-note">※ 実際のメールアドレスに書き換えてください。</p>
+      <dl class="tech-overview">
+        <div class="tech-overview-row">
+          <dt>言語・グラフィックス</dt>
+          <dd class="tech-tags">
+            <span class="tech-tag">C++</span>
+            <span class="tech-tag">DirectX 11</span>
+          </dd>
         </div>
-        <div class="card contact-card">
-          <h3>SNS</h3>
-          <div class="sns-row">
-            <span class="sns-badge" aria-label="X（準備中）">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-            </span>
-            <span class="sns-badge" aria-label="GitHub（準備中）">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86v2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2z" fill="currentColor"/></svg>
-            </span>
-            <span class="sns-note">SNSアカウントは準備中です。</span>
+        <div class="tech-overview-row">
+          <dt>ゲームシステム</dt>
+          <dd class="tech-tags">
+            <span class="tech-tag">未来位置予測</span>
+            <span class="tech-tag">2段階の当たり判定</span>
+            <span class="tech-tag">断面判定の自動生成</span>
+          </dd>
+        </div>
+        <div class="tech-overview-row">
+          <dt>ツール・データ</dt>
+          <dd class="tech-tags">
+            <span class="tech-tag">ImGui</span>
+            <span class="tech-tag">インゲームエディタ</span>
+            <span class="tech-tag">JSONデータ駆動</span>
+          </dd>
+        </div>
+      </dl>
+
+      <div class="tech-block-list">
+
+        <!-- ---- Block 1: 予測 ---- -->
+        <article class="tech-block">
+          <div class="tech-block-main">
+            <h3 class="tech-name">予測：トラップのパリィ予兆</h3>
+            <p class="tech-summary"><strong>未来位置予測</strong>により、プレイヤーがトラップに触れる直前に予兆を出す仕組みを実装しました。</p>
+            <div class="tech-detail">
+              実際の移動処理を45フレーム分だけ空回しし、各フレームの座標を記録。<br>
+              トラップは自分の当たり判定をその座標列に当て、接触までの残りフレームを算出。<br>
+              全トラップを調べる前に、予測経路を囲むボックスで候補を絞っています。
+            </div>
           </div>
-        </div>
+          <div class="tech-figures">
+            <div class="tech-figure-block">
+              <img class="tech-figure" src="images/tech-predict-1.png" alt="予測経路のデバッグ表示">
+              <p class="tech-figure-caption">図1：予測経路のデバッグ表示</p>
+            </div>
+            <div class="tech-figure-block">
+              <img class="tech-figure" src="images/tech-predict-2.png" alt="リングが縮んで接触を知らせている場面">
+              <p class="tech-figure-caption">図2：リングが縮んで接触を知らせている場面</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- ---- Block 2: 判定 ---- -->
+        <article class="tech-block">
+          <div class="tech-block-main">
+            <h3 class="tech-name">判定：モデル形状からの自動生成</h3>
+            <p class="tech-summary"><strong>断面プロファイル</strong>をモデルの頂点から生成し、用意された判定では表せない形に対応しました。</p>
+            <div class="tech-detail">
+              モデルの全頂点を高さで32区分に分け、区間ごとの最大半径を記録して断面の表を作成。<br>
+              判定時はプレイヤーをローカル空間へ変換し、その高さの半径と比較しています。<br>
+              モデルを差し替えても判定コードの修正は不要です。
+            </div>
+          </div>
+          <div class="tech-figures">
+            <div class="tech-figure-block">
+              <img class="tech-figure" src="images/tech-shape-1.png" alt="判定の可視化（球が縦に並んでロケットの形をなぞる）">
+              <p class="tech-figure-caption">図1：判定の可視化（球が縦に並んでロケットの形をなぞる）</p>
+            </div>
+            <div class="tech-figure-block">
+              <img class="tech-figure" src="images/tech-shape-2.png" alt="実際のロケット">
+              <p class="tech-figure-caption">図2：実際のロケット</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- ---- Block 3: ツール ---- -->
+        <article class="tech-block">
+          <div class="tech-block-main">
+            <h3 class="tech-name">ツール：インゲーム配置エディタ</h3>
+            <p class="tech-summary"><strong>配置エディタ</strong>を実装し、敵とトラップの配置を再ビルド無しで調整できるようにしました。</p>
+            <div class="tech-detail">
+              ゲーム中にオブジェクトを選択し、位置と回転をマウスで操作してJSONへ保存。<br>
+              起動時はそのJSONを読んで生成するため、配置の変更にコードの修正もビルドも不要です。<br>
+              全4ステージ、270個のオブジェクトをこのツールで配置しました。
+            </div>
+          </div>
+          <div class="tech-figures">
+            <div class="tech-figure-block">
+              <img class="tech-figure" src="images/tech-editor-1.png" alt="エディタ画面（オブジェクト選択中）">
+              <p class="tech-figure-caption">図1：エディタ画面（オブジェクト選択中）</p>
+            </div>
+            <div class="tech-figure-block">
+              <img class="tech-figure tech-figure--contain" src="images/tech-editor-2.png" alt="保存されるJSON">
+              <p class="tech-figure-caption">図2：保存されるJSON</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- ---- Block 4: 設計 ---- -->
+        <article class="tech-block">
+          <div class="tech-block-main">
+            <h3 class="tech-name">設計：調整値の一元管理</h3>
+            <p class="tech-summary"><strong>静的ビジター</strong>により、1つの列挙からJSON入出力とImGuiの項目を自動生成しました。</p>
+            <div class="tech-detail">
+              各クラスは調整値を Each() に1行ずつ並べるだけ。<br>
+              そこへ読込・保存・GUI描画の3つの処理を順に通すことで、同じ一覧から全てを生成。<br>
+              項目を増やす際の書き忘れが構造的に発生しません。
+            </div>
+          </div>
+          <div class="tech-figures">
+            <div class="tech-figure-block">
+              <img class="tech-figure" src="images/tech-imgui-1.png" alt="ImGuiの調整画面">
+              <p class="tech-figure-caption">図1：ImGuiの調整画面</p>
+            </div>
+            <div class="tech-figure-block">
+              <img class="tech-figure tech-figure--contain" src="images/tech-imgui-2.png" alt="Each() のコード">
+              <p class="tech-figure-caption">図2：Each() のコード</p>
+            </div>
+          </div>
+        </article>
+
       </div>
+
+      <div class="tech-todo">
+        <h3 class="tech-todo-heading">今後の課題</h3>
+        <ul class="tech-todo-list">
+          <li>Playerクラスに移動・パリィ・アニメーションが同居しており長い。SonarQubeとSourceMonitorで複雑度を測り、高いメソッドから分割を進めている。</li>
+          <li>カメラ遮蔽のフェードを半透明で実装したが、描画順の問題が残る。アルファディザへの置き換えを検討している。</li>
+          <li>演出面が弱く、改善の余地がある。</li>
+        </ul>
+      </div>
+
     </div>
   </section>
 
