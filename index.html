@@ -181,17 +181,17 @@
         <article class="tech-block">
           <div class="tech-block-main">
             <h3 class="tech-name">判定：モデル形状からの自動生成</h3>
-            <p class="tech-summary"><strong>断面プロファイル</strong>をモデルの頂点から生成し、用意された判定では表せない形に対応しました。</p>
+            <p class="tech-summary"><strong>断面プロファイル</strong>をモデル形状から生成し、用意された判定では表せない形に対応しました。</p>
             <div class="tech-detail">
-              モデルの全頂点を高さで32区分に分け、区間ごとの最大半径を記録して断面の表を作成。<br>
-              判定時はプレイヤーをローカル空間へ変換し、その高さの半径と比較しています。<br>
-              モデルを差し替えても判定コードの修正は不要です。
+              モデルの三角形の辺をたどって表面上の点を集め、高さで32区分に分けて区間ごとの最大半径を記録し、断面の表を作成。<br>
+              頂点だけを見ると、低ポリのモデルでは測れない高さが生まれて形が崩れるため、辺の上を等間隔にサンプリングしています。<br>
+              判定時はプレイヤーをローカル空間へ変換し、その高さの半径と比較。モデルを差し替えても判定コードの修正は不要です。
             </div>
           </div>
           <div class="tech-figures">
             <div class="tech-figure-block">
-              <img class="tech-figure" src="images/tech-shape-1.png" alt="判定の可視化（球が縦に並んでロケットの形をなぞる）">
-              <p class="tech-figure-caption">図1：判定の可視化（球が縦に並んでロケットの形をなぞる）</p>
+              <img class="tech-figure" src="images/tech-shape-1.png" alt="判定の可視化（輪切りの円が縦に並んでロケットの形をなぞる）">
+              <p class="tech-figure-caption">図1：判定の可視化（輪切りの円が縦に並んでロケットの形をなぞる）</p>
             </div>
             <div class="tech-figure-block">
               <img class="tech-figure" src="images/tech-shape-2.png" alt="実際のロケット">
