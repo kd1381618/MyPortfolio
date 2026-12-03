@@ -200,7 +200,7 @@
         <article class="tech-block">
           <div class="tech-block-main">
             <h3 class="tech-name">設計：調整値の一元管理</h3>
-            <p class="tech-summary"><strong>静的ビジター</strong>により、1つの列挙からJSON入出力とImGuiの項目を自動生成しました。</p>
+            <p class="tech-summary"><strong>テンプレートベースのVisitorパターン</strong>を用いて、1つの列挙からJSON入出力とImGuiの項目を自動生成する機能を作りました。</p>
             <div class="tech-detail">
               各クラスは調整値を Each() に1行ずつ並べるだけ。<br>
               そこへ読込・保存・GUI描画の3つの処理を順に通すことで、同じ一覧から全てを生成。<br>
