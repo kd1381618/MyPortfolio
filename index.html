@@ -96,34 +96,10 @@
   <!-- ============== TECH (技術解説) ============== -->
   <section id="tech" class="section-pad">
     <div class="wrap">
+      <div class="tech-intro">
       <span class="eyebrow">Technical</span>
       <h2 class="section-title">技術解説</h2>
-
-      <dl class="tech-overview">
-        <div class="tech-overview-row">
-          <dt>言語・グラフィックス</dt>
-          <dd class="tech-tags">
-            <span class="tech-tag">C++</span>
-            <span class="tech-tag">DirectX 11</span>
-          </dd>
-        </div>
-        <div class="tech-overview-row">
-          <dt>ゲームシステム</dt>
-          <dd class="tech-tags">
-            <span class="tech-tag">未来位置予測</span>
-            <span class="tech-tag">2段階の当たり判定</span>
-            <span class="tech-tag">断面判定の自動生成</span>
-          </dd>
-        </div>
-        <div class="tech-overview-row">
-          <dt>ツール・データ</dt>
-          <dd class="tech-tags">
-            <span class="tech-tag">ImGui</span>
-            <span class="tech-tag">インゲームエディタ</span>
-            <span class="tech-tag">JSONデータ駆動</span>
-          </dd>
-        </div>
-      </dl>
+      </div>
 
       <div class="tech-block-list">
 
@@ -132,6 +108,7 @@
           <div class="tech-block-main">
             <h3 class="tech-name">予測：トラップのパリィ予兆</h3>
             <p class="tech-summary"><strong>未来位置予測</strong>により、プレイヤーがトラップに触れる直前に予兆を出す仕組みを実装しました。</p>
+            <p class="tech-reason">トラップは敵と違って動かず、攻撃モーションもないため、接触するタイミングはプレイヤーの動き方次第で変わります。そこで、プレイヤーの未来位置を予測する方式にしました。</p>
             <div class="tech-detail">
               実際の移動処理を45フレーム分だけ空回しし、各フレームの座標を記録。<br>
               トラップは自分の当たり判定をその座標列に当て、接触までの残りフレームを算出。<br>
@@ -144,8 +121,8 @@
               <p class="tech-figure-caption">図1：予測経路のデバッグ表示</p>
             </div>
             <div class="tech-figure-block">
-              <img class="tech-figure" src="images/tech-predict-2.png" alt="リングが縮んで接触を知らせている場面">
-              <p class="tech-figure-caption">図2：リングが縮んで接触を知らせている場面</p>
+              <img class="tech-figure" src="images/tech-predict-2.png" alt="シアン色のリングが縮んで接触を知らせている場面">
+              <p class="tech-figure-caption">図2：シアン色のリングが縮んで接触を知らせている場面</p>
             </div>
           </div>
         </article>
@@ -155,9 +132,10 @@
           <div class="tech-block-main">
             <h3 class="tech-name">判定：モデル形状からの自動生成</h3>
             <p class="tech-summary"><strong>断面プロファイル</strong>をモデル形状から生成し、用意された判定では表せない形に対応しました。</p>
+            <p class="tech-reason">パリィは一瞬の入力で成否が決まるため、判定の正確さが特に重要でした。</p>
             <div class="tech-detail">
               モデルの三角形の辺をたどって表面上の点を集め、高さで32区分に分けて区間ごとの最大半径を記録し、断面の表を作成。<br>
-              頂点だけを見ると、低ポリのモデルでは測れない高さが生まれて形が崩れるため、辺の上を等間隔にサンプリングしています。<br>
+              最初は頂点だけから判定を生成していましたが、筒状の胴体は上下2つの高さにしか頂点がなく、補間で内部の細い部品まで拾ってしまい、円柱のはずが円錐のような形になって胴体をすり抜けられる問題がありました。頂点ではなく辺を分割して走査する方式に変更し、解消しました。<br>
               判定時はプレイヤーをローカル空間へ変換し、その高さの半径と比較。モデルを差し替えても判定コードの修正は不要です。
             </div>
           </div>
@@ -178,6 +156,7 @@
           <div class="tech-block-main">
             <h3 class="tech-name">ツール：インゲーム配置エディタ</h3>
             <p class="tech-summary"><strong>配置エディタ</strong>を実装し、敵とトラップの配置を再ビルド無しで調整できるようにしました。</p>
+            <p class="tech-reason">配置のたびにJSONを直接開いて座標や回転を手入力していると膨大な時間がかかるため、このエディタを作成しました。</p>
             <div class="tech-detail">
               ゲーム中にオブジェクトを選択し、位置と回転をマウスで操作してJSONへ保存。<br>
               起動時はそのJSONを読んで生成するため、配置の変更にコードの修正もビルドも不要です。<br>
@@ -199,8 +178,9 @@
         <!-- ---- Block 4: 設計 ---- -->
         <article class="tech-block">
           <div class="tech-block-main">
-            <h3 class="tech-name">設計：調整値の一元管理</h3>
-            <p class="tech-summary"><strong>テンプレートベースのVisitorパターン</strong>を用いて、1つの列挙からJSON入出力とImGuiの項目を自動生成する機能を作りました。</p>
+            <h3 class="tech-name">設計：1つの定義から保存・読込・GUIを自動生成</h3>
+            <p class="tech-summary"><strong>テンプレートベースのVisitorパターン</strong>を用いて、1つの一覧からJSON入出力とImGuiの項目を自動生成する機能を作りました。</p>
+            <p class="tech-reason">このゲームはパリィの受付フレームや予兆の閃光を出すタイミングなど、調整すべきパラメータが多く、実際にプレイして手触りを確かめながら調整したかったため、このパラメータエディタを作成しました。</p>
             <div class="tech-detail">
               各クラスは調整値を Each() に1行ずつ並べるだけ。<br>
               そこへ読込・保存・GUI描画の3つの処理を順に通すことで、同じ一覧から全てを生成。<br>
@@ -209,7 +189,7 @@
           </div>
           <div class="tech-figures">
             <div class="tech-figure-block">
-              <img class="tech-figure" src="images/tech-imgui-1.png" alt="ImGuiの調整画面">
+              <img class="tech-figure tech-figure--contain tech-figure--tall" src="images/tech-imgui-1.png" alt="ImGuiの調整画面">
               <p class="tech-figure-caption">図1：ImGuiの調整画面</p>
             </div>
             <div class="tech-figure-block">
@@ -225,11 +205,50 @@
         <h3 class="tech-todo-heading">今後の課題</h3>
         <ul class="tech-todo-list">
           <li>Playerクラスに移動・パリィ・アニメーションが同居しており長い。SonarQubeとSourceMonitorで複雑度を測り、高いメソッドから分割を進めている。</li>
-          <li>カメラ遮蔽のフェードを半透明で実装したが、描画順の問題が残る。アルファディザへの置き換えを検討している。</li>
-          <li>演出面が弱く、改善の余地がある。</li>
+          <li>演出面が弱く、改善の余地がある（パリィの手応え、コイン取得時、ゴール時）。</li>
         </ul>
       </div>
 
+    </div>
+  </section>
+
+  <!-- ============== その他チーム制作 ============== -->
+  <section class="section-pad alt-bg">
+    <div class="wrap">
+      <div class="works-other">
+        <h3 class="works-subhead">その他チーム制作</h3>
+        <div class="work-list">
+
+          <!-- ---- Work 2 (team) ---- -->
+          <article class="work-card">
+            <div class="work-media">
+              <img src="images/escape-lab-1.png" alt="Escape Lab スクリーンショット1">
+              <img src="images/escape-lab-2.png" alt="Escape Lab スクリーンショット2">
+            </div>
+            <div class="work-body">
+              <div class="work-head">
+                <h3>Escape Lab</h3>
+                <span class="genre-pill">2Dアクション</span>
+              </div>
+              <dl class="work-meta">
+                <div>
+                  <dt>制作期間・人数</dt>
+                  <dd>約1ヶ月／チーム制作（5人）</dd>
+                </div>
+                <div class="work-meta-full">
+                  <dt>担当</dt>
+                  <dd>ギミックの作成と配置、マップの配置</dd>
+                </div>
+                <div class="work-meta-full">
+                  <dt>学んだこと</dt>
+                  <dd>報連相の重要性、作業をまとめる統合担当の重要性を学んだ。</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+
+        </div>
+      </div>
     </div>
   </section>
 

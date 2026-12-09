@@ -102,14 +102,27 @@ button { font-family: inherit; }
   font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.25; margin-top: 14px;
   text-shadow: 0 0 28px rgba(255, 69, 103, 0.35);
 }
+/* ▼▼▼ ここから「学校名・学科・名前」の行の調整用。数値を変えるだけで見た目を変えられます ▼▼▼ */
 .hero-affiliation {
-  margin-top: 18px; font-family: var(--font-mono); font-size: 0.92rem; font-weight: 500;
-  color: var(--accent-2); letter-spacing: 0.04em;
+  margin-top: 28px;      /* ← タイトルとの間隔（数値を大きくすると下に離れます） */
+  padding-top: 22px;     /* ← 上の線とこの文字との間隔 */
+  border-top: 2px solid var(--line); /* ← タイトルとの間の線。消したい場合は border-top: none; にする */
+  font-family: var(--font-mono);
+  font-size: 2.2rem;     /* ← 文字サイズ。大きくしたい時はこの数値を増やす（例: 2.5rem） */
+  font-weight: 700;
+  color: var(--fg);
+  letter-spacing: 0.03em;
+  line-height: 1.9;
 }
 .hero-site-link {
-  margin-top: 10px; font-family: var(--font-mono); font-size: 0.88rem; letter-spacing: 0.02em;
+  margin-top: 16px;      /* ← 学校名の行との間隔 */
+  font-family: var(--font-mono);
+  font-size: 2rem;       /* ← 「サイト版ポートフォリオはこちら：URL」の文字サイズ */
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
-.hero-site-link a { color: var(--link); font-weight: 600; text-decoration: none; }
+/* ▲▲▲ ここまで ▲▲▲ */
+.hero-site-link a { color: var(--link); font-weight: 800; text-decoration: underline; }
 .hero-site-link a:hover { color: var(--accent); }
 /* ---------- works ---------- */
 .work-list { display: flex; flex-direction: column; gap: 22px; margin-top: 32px; }
@@ -119,6 +132,9 @@ button { font-family: inherit; }
 }
 @media (max-width: 760px) { .work-card { grid-template-columns: 1fr; } }
 .work-card--featured { border-color: var(--accent); border-width: 2px; scroll-margin-top: 90px; box-shadow: 0 0 36px rgba(255, 69, 103, 0.18); }
+.works-subhead { font-size: 1.1rem; font-weight: 700; color: var(--muted); margin-top: 36px; margin-bottom: -4px; letter-spacing: 0.02em; }
+.work-card--compact { grid-template-columns: 1fr; }
+.works-other { display: contents; }
 .work-media {
   background: var(--panel-dark); aspect-ratio: 4/3;
   display: flex; flex-direction: column; gap: 3px;
@@ -186,6 +202,7 @@ button { font-family: inherit; }
 .tech-block-main { display: flex; flex-direction: column; gap: 10px; }
 .tech-name { font-family: var(--font-mono); color: var(--accent-2); font-weight: 700; font-size: 1rem; letter-spacing: 0.03em; }
 .tech-summary { color: var(--fg); font-size: 0.96rem; }
+.tech-reason { color: var(--fg); font-size: 0.96rem; line-height: 1.6; }
 .tech-detail {
   background: var(--panel-dark); border-left: 3px solid var(--accent-2);
   border-radius: 6px 10px 10px 6px; padding: 14px 16px; font-size: 0.86rem; color: var(--fg); line-height: 1.7;
@@ -199,6 +216,7 @@ button { font-family: inherit; }
 }
 img.tech-figure { display: block; width: 100%; object-fit: cover; border-style: solid; }
 img.tech-figure--contain { object-fit: contain; background: #0b0d1c; }
+img.tech-figure--tall { aspect-ratio: 532 / 1071; }
 .tech-figure-caption { margin-top: 6px; font-size: 0.78rem; color: var(--muted); text-align: center; }
 .tech-todo { margin-top: 40px; }
 .tech-todo-heading { font-family: var(--font-mono); color: var(--accent-2); font-weight: 700; font-size: 1rem; letter-spacing: 0.03em; }
@@ -225,8 +243,83 @@ img.tech-figure--contain { object-fit: contain; background: #0b0d1c; }
     break-inside: avoid;
     page-break-inside: avoid;
   }
-  .eyebrow, .section-title, .tech-name {
+  .eyebrow, .section-title, .tech-name, .works-subhead {
     break-after: avoid;
     page-break-after: avoid;
+  }
+  #works, #tech, .tech-block, .tech-todo {
+    break-before: page;
+    page-break-before: always;
+  }
+  /* 「その他チーム制作」は見出しと中身が分かれて中途半端なページができないよう、
+     ひとまとまりで次のページの中央に配置する */
+  .works-other {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 860px;
+    break-before: page;
+    page-break-before: always;
+  }
+  .works-other .works-subhead { margin-top: 0; }
+  .works-other .work-list { margin-top: 24px; }
+  /* 技術解説の見出しだけのページができないよう、最初のブロックは見出しと同じページにまとめる */
+  .tech-block-list .tech-block:first-of-type {
+    break-before: avoid;
+    page-break-before: avoid;
+  }
+  /* 横長(プレゼン)スライド用に、技術ブロックを左=文章／右=図の2カラムに。
+     中身が短くても1枚のスライドとして縦中央に収まるよう高さを確保する */
+  .tech-block {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 32px;
+    align-items: center;
+    min-height: 800px;
+    align-content: center;
+  }
+  .tech-figures {
+    flex-direction: column;
+  }
+  /* 縦長のスクリーンショット（ImGuiのパラメータ一覧など）は、紙面に収まるよう高さを基準に縮小 */
+  img.tech-figure--tall {
+    width: auto;
+    height: 360px;
+    max-width: 100%;
+    margin: 0 auto;
+    aspect-ratio: auto;
+  }
+  .tech-name { font-size: 1.5rem; }
+  .tech-summary { font-size: 1.3rem; }
+  .tech-reason { font-size: 1.3rem; line-height: 1.8; }
+  .tech-detail { font-size: 1.1rem; line-height: 1.9; padding: 20px 22px; }
+  .tech-figure-caption { font-size: 0.95rem; }
+  .tech-overview-row dt { font-size: 1.1rem; }
+  .tech-tag { font-size: 1.05rem; padding: 10px 18px; }
+  .tech-overview { gap: 26px; margin-top: 48px; }
+  .tech-overview-row { gap: 24px; }
+  .section-title { font-size: 2.6rem; }
+  .eyebrow { font-size: 0.95rem; }
+  .tech-todo-heading { font-size: 1.5rem; }
+  .tech-todo-list li { font-size: 1.2rem; padding-left: 28px; }
+  .tech-todo-list { gap: 20px; }
+  .tech-todo {
+    min-height: 710px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  #top {
+    min-height: 870px;
+    display: flex;
+    align-items: center;
+  }
+  #top .wrap { width: 100%; }
+  .tech-intro {
+    margin-bottom: 0;
+  }
+  /* 動画プレースホルダーが横幅いっぱいに広がって縦長になりすぎるのを防ぐ */
+  .video-embed, .video-embed .video-frame-wrap, .video-embed .video-placeholder {
+    max-width: 440px;
   }
 }
