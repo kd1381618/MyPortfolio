@@ -60,8 +60,6 @@
           <div class="work-body">
             <div class="work-head">
               <h3>JUST PARRY</h3>
-              <span class="genre-pill genre-pill--accent">パリィ × ランアクション</span>
-              <span class="featured-tag">3D</span>
             </div>
             <p class="work-desc">敵の攻撃やトラップをパリィしながら自動で走り続ける、3Dのパリィ×ランアクション。</p>
             <dl class="work-meta">
@@ -76,7 +74,7 @@
               <div class="work-meta-full">
                 <dt>リンク</dt>
                 <dd class="tech-tags">
-                  <a class="tech-tag tech-tag--link" href="https://github.com/kd1381618/JUST-PARRY" target="_blank" rel="noopener">GitHub</a>
+                  <a class="tech-tag tech-tag--link" href="https://github.com/kd1381618/JUST-PARRY" target="_blank" rel="noopener">コード：GitHub</a>
                   <a class="tech-tag tech-tag--link" href="https://drive.google.com/file/d/1myPBS-9FPGxnhHm9PJPbudWSM0M4AmlU/view?usp=sharing" target="_blank" rel="noopener">プレイ：Google Drive</a>
                 </dd>
               </div>
@@ -106,12 +104,12 @@
         <!-- ---- Block 1: 予測 ---- -->
         <article class="tech-block">
           <div class="tech-block-main">
-            <h3 class="tech-name">予測：トラップのパリィ予兆</h3>
+            <h3 class="tech-name">トラップのパリィ予兆</h3>
             <p class="tech-summary"><strong>未来位置予測</strong>により、プレイヤーがトラップに触れる直前に予兆を出す仕組みを実装しました。</p>
             <p class="tech-reason">トラップは敵と違って動かず、攻撃モーションもないため、接触するタイミングはプレイヤーの動き方次第で変わります。そこで、プレイヤーの未来位置を予測する方式にしました。</p>
             <div class="tech-detail">
-              実際の移動処理を45フレーム分だけ空回しし、各フレームの座標を記録。<br>
-              トラップは自分の当たり判定をその座標列に当て、接触までの残りフレームを算出。<br>
+              実際の移動処理を45フレーム分だけ空回しし、各フレームの座標を記録（図1）。<br>
+              トラップは自分の当たり判定をその各座標に当て、接触までの残りフレームを算出し、その残りフレームに応じてリングを生成（図2）。<br>
               全トラップを調べる前に、予測経路を囲むボックスで候補を絞っています。
             </div>
           </div>
@@ -130,23 +128,23 @@
         <!-- ---- Block 2: 判定 ---- -->
         <article class="tech-block">
           <div class="tech-block-main">
-            <h3 class="tech-name">判定：モデル形状からの自動生成</h3>
+            <h3 class="tech-name">モデル形状からの当たり判定生成</h3>
             <p class="tech-summary"><strong>断面プロファイル</strong>をモデル形状から生成し、用意された判定では表せない形に対応しました。</p>
             <p class="tech-reason">パリィは一瞬の入力で成否が決まるため、判定の正確さが特に重要でした。</p>
             <div class="tech-detail">
-              モデルの三角形の辺をたどって表面上の点を集め、高さで32区分に分けて区間ごとの最大半径を記録し、断面の表を作成。<br>
+              元のモデル（図1）の三角形の辺をたどって表面上の点を集め、高さで32区分に分けて区間ごとの最大半径を記録し、断面の表を作成（図2）。<br>
               最初は頂点だけから判定を生成していましたが、筒状の胴体は上下2つの高さにしか頂点がなく、補間で内部の細い部品まで拾ってしまい、円柱のはずが円錐のような形になって胴体をすり抜けられる問題がありました。頂点ではなく辺を分割して走査する方式に変更し、解消しました。<br>
               判定時はプレイヤーをローカル空間へ変換し、その高さの半径と比較。モデルを差し替えても判定コードの修正は不要です。
             </div>
           </div>
           <div class="tech-figures">
             <div class="tech-figure-block">
-              <img class="tech-figure" src="images/tech-shape-1.png" alt="判定の可視化（輪切りの円が縦に並んでロケットの形をなぞる）">
-              <p class="tech-figure-caption">図1：判定の可視化（輪切りの円が縦に並んでロケットの形をなぞる）</p>
+              <img class="tech-figure" src="images/tech-shape-2.png" alt="実際のロケット">
+              <p class="tech-figure-caption">図1：実際のロケット</p>
             </div>
             <div class="tech-figure-block">
-              <img class="tech-figure" src="images/tech-shape-2.png" alt="実際のロケット">
-              <p class="tech-figure-caption">図2：実際のロケット</p>
+              <img class="tech-figure" src="images/tech-shape-1.png" alt="判定の可視化（輪切りの円が縦に並んでロケットの形をなぞる）">
+              <p class="tech-figure-caption">図2：判定の可視化（輪切りの円が縦に並んでロケットの形をなぞる）</p>
             </div>
           </div>
         </article>
@@ -154,12 +152,12 @@
         <!-- ---- Block 3: ツール ---- -->
         <article class="tech-block">
           <div class="tech-block-main">
-            <h3 class="tech-name">ツール：インゲーム配置エディタ</h3>
+            <h3 class="tech-name">オブジェクト配置エディタ</h3>
             <p class="tech-summary"><strong>配置エディタ</strong>を実装し、敵とトラップの配置を再ビルド無しで調整できるようにしました。</p>
-            <p class="tech-reason">配置のたびにJSONを直接開いて座標や回転を手入力していると膨大な時間がかかるため、このエディタを作成しました。</p>
+            <p class="tech-reason">配置のたびにJSONファイルを直接開いて座標や回転を手入力していると膨大な時間がかかるため、このエディタを作成しました。</p>
             <div class="tech-detail">
-              ゲーム中にオブジェクトを選択し、位置と回転をマウスで操作してJSONへ保存。<br>
-              起動時はそのJSONを読んで生成するため、配置の変更にコードの修正もビルドも不要です。<br>
+              ゲーム中にオブジェクトを選択し、位置と回転をマウスで操作して（図1）、JSONファイルへ保存（図2）。<br>
+              起動時はそのJSONファイルを読んで生成するため、配置の変更にコードの修正もビルドも不要です。<br>
               全4ステージ、270個のオブジェクトをこのツールで配置しました。
             </div>
           </div>
@@ -169,8 +167,8 @@
               <p class="tech-figure-caption">図1：エディタ画面（オブジェクト選択中）</p>
             </div>
             <div class="tech-figure-block">
-              <img class="tech-figure tech-figure--contain" src="images/tech-editor-2.png" alt="保存されるJSON">
-              <p class="tech-figure-caption">図2：保存されるJSON</p>
+              <img class="tech-figure tech-figure--contain" src="images/tech-editor-2.png" alt="保存されるJSONファイル">
+              <p class="tech-figure-caption">図2：保存されるJSONファイル</p>
             </div>
           </div>
         </article>
@@ -178,12 +176,12 @@
         <!-- ---- Block 4: 設計 ---- -->
         <article class="tech-block">
           <div class="tech-block-main">
-            <h3 class="tech-name">設計：1つの定義から保存・読込・GUIを自動生成</h3>
+            <h3 class="tech-name">1つの定義から保存・読込・GUIを自動生成</h3>
             <p class="tech-summary"><strong>テンプレートベースのVisitorパターン</strong>を用いて、1つの一覧からJSON入出力とImGuiの項目を自動生成する機能を作りました。</p>
             <p class="tech-reason">このゲームはパリィの受付フレームや予兆の閃光を出すタイミングなど、調整すべきパラメータが多く、実際にプレイして手触りを確かめながら調整したかったため、このパラメータエディタを作成しました。</p>
             <div class="tech-detail">
-              各クラスは調整値を Each() に1行ずつ並べるだけ。<br>
-              そこへ読込・保存・GUI描画の3つの処理を順に通すことで、同じ一覧から全てを生成。<br>
+              各クラスは調整値を Each() に1行ずつ並べるだけ（図2）。<br>
+              そこへ読込・保存・GUI描画（図1）の3つの処理を順に通すことで、同じ一覧から全てを生成。<br>
               項目を増やす際の書き忘れが構造的に発生しません。
             </div>
           </div>
@@ -242,6 +240,34 @@
                 <div class="work-meta-full">
                   <dt>学んだこと</dt>
                   <dd>報連相の重要性、作業をまとめる統合担当の重要性を学んだ。</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+
+          <!-- ---- Work 3 (team) ---- -->
+          <article class="work-card">
+            <div class="work-media">
+              <img src="images/zombie-purge-1.png" alt="ZOMBIE PURGE タイトル画面">
+              <img src="images/zombie-purge-2.png" alt="ZOMBIE PURGE プレイ画面">
+            </div>
+            <div class="work-body">
+              <div class="work-head">
+                <h3>ZOMBIE PURGE</h3>
+                <span class="genre-pill">2Dヴァンサバライク</span>
+              </div>
+              <dl class="work-meta">
+                <div>
+                  <dt>制作期間・人数</dt>
+                  <dd>3日／チーム制作（6人）</dd>
+                </div>
+                <div class="work-meta-full">
+                  <dt>担当</dt>
+                  <dd>武器の実装</dd>
+                </div>
+                <div class="work-meta-full">
+                  <dt>学んだこと</dt>
+                  <dd>タスク管理、実装の取捨選択を学んだ。</dd>
                 </div>
               </dl>
             </div>

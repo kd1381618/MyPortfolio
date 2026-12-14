@@ -209,14 +209,14 @@ button { font-family: inherit; }
 }
 .tech-figures { display: flex; gap: 16px; }
 @media (max-width: 560px) { .tech-figures { flex-direction: column; } }
-.tech-figure-block { flex: 1 1 0; min-width: 0; }
+.tech-figure-block { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
 .tech-figure {
   background: var(--surface-2); border: 1px dashed var(--line); border-radius: 10px; aspect-ratio: 16/9;
   display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 0.8rem; font-style: italic;
 }
 img.tech-figure { display: block; width: 100%; object-fit: cover; border-style: solid; }
 img.tech-figure--contain { object-fit: contain; background: #0b0d1c; }
-img.tech-figure--tall { aspect-ratio: 532 / 1071; }
+img.tech-figure--tall { aspect-ratio: 532 / 1071; width: auto; max-width: 100%; max-height: 320px; margin: 0 auto; }
 .tech-figure-caption { margin-top: 6px; font-size: 0.78rem; color: var(--muted); text-align: center; }
 .tech-todo { margin-top: 40px; }
 .tech-todo-heading { font-family: var(--font-mono); color: var(--accent-2); font-weight: 700; font-size: 1rem; letter-spacing: 0.03em; }
@@ -235,9 +235,21 @@ img.tech-figure--tall { aspect-ratio: 532 / 1071; }
 
 /* ---------- print (PDF出力時のみ・サイト閲覧には影響しません) ---------- */
 @media print {
+  /* サイトは可読性のため幅を1080pxに抑えているが、PDFは横長スライドなので
+     左右の余白が大きくなりすぎないよう中身の最大幅を広げる */
+  .wrap {
+    max-width: 1400px;
+  }
   .work-card, .tech-block, .tech-figure-block, .tech-overview {
     break-inside: avoid;
     page-break-inside: avoid;
+  }
+  /* 制作作品カードの枠（赤い強調枠・通常の枠とも）はPDFでは不要なので外す（サイト表示には影響しない） */
+  .work-card, .work-card--featured {
+    background: none;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
   }
   .tech-todo-list li {
     break-inside: avoid;
@@ -261,8 +273,46 @@ img.tech-figure--tall { aspect-ratio: 532 / 1071; }
     break-before: page;
     page-break-before: always;
   }
-  .works-other .works-subhead { margin-top: 0; }
+  .works-other .works-subhead { margin-top: 0; font-size: 2.2rem; }
   .works-other .work-list { margin-top: 24px; }
+  /* 2つ目以降の制作物は、それぞれ独立した1ページを使って縦中央に配置する */
+  .works-other .work-list > .work-card:not(:first-child) {
+    break-before: page;
+    page-break-before: always;
+    min-height: 760px;
+    align-items: center;
+    align-content: center;
+  }
+  /* 「その他チーム制作」はこのページを1枚丸ごと使えるので、文字・画像を大きく表示して空きを減らす */
+  .works-other .work-card {
+    grid-template-columns: 480px 1fr;
+  }
+  /* 画像のない制作物（work-card--compact）は1カラムのまま、横幅いっぱいに広げる */
+  .works-other .work-card.work-card--compact {
+    grid-template-columns: 1fr;
+  }
+  .works-other .work-body {
+    padding: 36px 40px;
+    gap: 24px;
+  }
+  .works-other .work-head h3 {
+    font-size: 2.4rem;
+  }
+  .works-other .genre-pill {
+    font-size: 1.1rem;
+    padding: 9px 18px;
+  }
+  .works-other .work-meta {
+    gap: 24px;
+    margin-top: 10px;
+  }
+  .works-other .work-meta dt {
+    font-size: 1.1rem;
+  }
+  .works-other .work-meta dd {
+    font-size: 1.4rem;
+    margin-top: 8px;
+  }
   /* 技術解説の見出しだけのページができないよう、最初のブロックは見出しと同じページにまとめる */
   .tech-block-list .tech-block:first-of-type {
     break-before: avoid;
@@ -273,27 +323,54 @@ img.tech-figure--tall { aspect-ratio: 532 / 1071; }
   .tech-block {
     display: grid;
     grid-template-columns: 1.05fr 1fr;
-    gap: 32px;
+    gap: 40px;
     align-items: center;
     min-height: 800px;
     align-content: center;
+    background: none;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+  }
+  /* 見出しと同じページに収める最初のブロック以外は、独立した1ページを丸ごと使えるので
+     ページ全体の縦中央に来るよう高さを広げる（最初のブロックは見出しとの同居幅に合わせて800pxのまま） */
+  .tech-block-list .tech-block:not(:first-of-type) {
+    min-height: 960px;
   }
   .tech-figures {
     flex-direction: column;
+    gap: 20px;
   }
   /* 縦長のスクリーンショット（ImGuiのパラメータ一覧など）は、紙面に収まるよう高さを基準に縮小 */
   img.tech-figure--tall {
     width: auto;
-    height: 360px;
+    height: 390px;
     max-width: 100%;
     margin: 0 auto;
     aspect-ratio: auto;
   }
-  .tech-name { font-size: 1.5rem; }
-  .tech-summary { font-size: 1.3rem; }
-  .tech-reason { font-size: 1.3rem; line-height: 1.8; }
-  .tech-detail { font-size: 1.1rem; line-height: 1.9; padding: 20px 22px; }
-  .tech-figure-caption { font-size: 0.95rem; }
+  .tech-name { font-size: 1.65rem; }
+  .tech-summary { font-size: 1.4rem; }
+  .tech-reason { font-size: 1.4rem; line-height: 1.8; }
+  .tech-detail {
+    font-size: 1.2rem;
+    line-height: 1.9;
+    padding: 22px 24px;
+  }
+  .tech-figure-caption { font-size: 1.05rem; }
+  /* 見出しと同居しない2〜4番目のブロックは、空いたスペースを使ってさらに大きく表示 */
+  .tech-block-list .tech-block:not(:first-of-type) .tech-name { font-size: 1.9rem; }
+  .tech-block-list .tech-block:not(:first-of-type) .tech-summary { font-size: 1.55rem; }
+  .tech-block-list .tech-block:not(:first-of-type) .tech-reason { font-size: 1.55rem; line-height: 1.85; }
+  .tech-block-list .tech-block:not(:first-of-type) .tech-detail {
+    font-size: 1.3rem;
+    line-height: 1.95;
+    padding: 26px 28px;
+  }
+  .tech-block-list .tech-block:not(:first-of-type) .tech-figure-caption { font-size: 1.15rem; }
+  .tech-block-list .tech-block:not(:first-of-type) .tech-figures { gap: 24px; }
+  .tech-block-list .tech-block:not(:first-of-type) img.tech-figure--tall { height: 440px; }
+  .tech-block-list .tech-block:not(:first-of-type) { gap: 48px; }
   .tech-overview-row dt { font-size: 1.1rem; }
   .tech-tag { font-size: 1.05rem; padding: 10px 18px; }
   .tech-overview { gap: 26px; margin-top: 48px; }
@@ -317,9 +394,5 @@ img.tech-figure--tall { aspect-ratio: 532 / 1071; }
   #top .wrap { width: 100%; }
   .tech-intro {
     margin-bottom: 0;
-  }
-  /* 動画プレースホルダーが横幅いっぱいに広がって縦長になりすぎるのを防ぐ */
-  .video-embed, .video-embed .video-frame-wrap, .video-embed .video-placeholder {
-    max-width: 440px;
   }
 }
