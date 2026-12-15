@@ -129,7 +129,7 @@
         <article class="tech-block">
           <div class="tech-block-main">
             <h3 class="tech-name">モデル形状からの当たり判定生成</h3>
-            <p class="tech-summary"><strong>断面プロファイル</strong>をモデル形状から生成し、用意された判定では表せない形に対応しました。</p>
+            <p class="tech-summary">モデルの辺を刻んだ点から<strong>「高さ→半径」の表</strong>を作り、球や箱では表せない形に合わせた判定を実装しました。</p>
             <p class="tech-reason">パリィは一瞬の入力で成否が決まるため、判定の正確さが特に重要でした。</p>
             <div class="tech-detail">
               元のモデル（図1）の三角形の辺をたどって表面上の点を集め、高さで32区分に分けて区間ごとの最大半径を記録し、断面の表を作成（図2）。<br>
