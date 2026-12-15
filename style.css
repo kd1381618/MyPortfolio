@@ -269,23 +269,29 @@ img.tech-figure--tall { aspect-ratio: 532 / 1071; width: auto; max-width: 100%; 
     display: flex;
     flex-direction: column;
     justify-content: center;
-    min-height: 760px;
+    min-height: 800px;
     break-before: page;
     page-break-before: always;
   }
   .works-other .works-subhead { margin-top: 0; font-size: 2.2rem; }
   .works-other .work-list { margin-top: 24px; }
+  /* 見出しと同じページに収める1件目のカードも、中身を大きめに表示して空きを減らす */
+  .works-other .work-list > .work-card:first-child {
+    min-height: 600px;
+    align-items: center;
+    align-content: center;
+  }
   /* 2つ目以降の制作物は、それぞれ独立した1ページを使って縦中央に配置する */
   .works-other .work-list > .work-card:not(:first-child) {
     break-before: page;
     page-break-before: always;
-    min-height: 760px;
+    min-height: 820px;
     align-items: center;
     align-content: center;
   }
   /* 「その他チーム制作」はこのページを1枚丸ごと使えるので、文字・画像を大きく表示して空きを減らす */
   .works-other .work-card {
-    grid-template-columns: 480px 1fr;
+    grid-template-columns: 560px 1fr;
   }
   /* 画像のない制作物（work-card--compact）は1カラムのまま、横幅いっぱいに広げる */
   .works-other .work-card.work-card--compact {
