@@ -1,328 +1,228 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Game Developer Portfolio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500;600;700;900&family=Noto+Sans+JP:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>須田陽士郎 ポートフォリオ</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<header class="site-nav">
-  <div class="wrap">
-    <a class="brand" href="#top">
-      <span class="brand-mark">須田陽士郎</span>
-      <span class="brand-tag">GAME DEVELOPER</span>
-    </a>
-    <nav class="nav-links" id="navLinks">
-      <a href="#works">制作作品</a>
-      <a href="#tech">技術解説</a>
-    </nav>
-    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="メニューを開く">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-    </button>
-  </div>
-  <nav class="mobile-menu" id="mobileMenu">
-    <a href="#works">制作作品</a>
-    <a href="#tech">技術解説</a>
-  </nav>
-</header>
-
-<main>
-
-  <!-- ============== HERO (タイトルページ) ============== -->
-  <section id="top" class="hero section-pad">
-    <div class="wrap">
-      <span class="eyebrow">Portfolio</span>
-      <h1 class="hero-title">ゲームプログラマ志望ポートフォリオ</h1>
-      <p class="hero-affiliation">神戸電子専門学校　ゲームエンジニア学科　須田陽士郎</p>
+  <!-- 1枚目 -->
+  <section class="slide">
+    <div class="stage">
+      <div class="circle circle-red" style="left:-158.4px;top:302.4px;width:468px;height:468px"></div>
+      <div class="circle circle-cyan" style="left:684px;top:-180px;width:396px;height:396px"></div>
+      <div class="line" style="left:44.64px;top:332.14px;width:777.6px"></div>
+      <p class="muted" style="left:43.2px;top:41.51px;font-size:12.96px;letter-spacing:1px"><span class="white bold" style="letter-spacing:0px">須田陽士郎</span>  GAME DEVELOPER</p>
+      <p class="red bold" style="left:46.8px;top:226.57px;font-size:12.96px;letter-spacing:2px">— PORTFOLIO</p>
+      <h1 class="serif bold" style="left:43.2px;top:266.08px;font-size:39.96px">ゲームプログラマ志望ポートフォリオ</h1>
+      <p style="left:43.2px;top:356.35px;font-size:15.96px">神戸電子専門学校　ゲームエンジニア学科　須田陽士郎</p>
     </div>
   </section>
 
-  <!-- ============== WORKS (制作作品) ============== -->
-  <section id="works" class="section-pad alt-bg">
-    <div class="wrap">
-      <span class="eyebrow">Works</span>
-      <h2 class="section-title">制作作品</h2>
-
-      <div class="work-list">
-
-        <!-- ---- Work 1 (3D) ---- -->
-        <article class="work-card work-card--featured" id="jp-work">
-          <div class="work-media">
-            <img src="images/just-parry-1.png" alt="JUST PARRY スクリーンショット1">
-            <img src="images/just-parry-2.png" alt="JUST PARRY スクリーンショット2">
-            <img src="images/just-parry-3.png" alt="JUST PARRY スクリーンショット3">
-          </div>
-          <div class="work-body">
-            <div class="work-head">
-              <h3>JUST PARRY</h3>
-            </div>
-            <p class="work-desc">敵の攻撃やトラップをパリィしながら自動で走り続ける<br>３Ｄパリィ×ランアクション。</p>
-            <dl class="work-meta">
-              <div>
-                <dt>制作期間・人数</dt>
-                <dd>約5ヶ月／個人開発（1人）</dd>
-              </div>
-              <div class="work-meta-full">
-                <dt>工夫したところ</dt>
-                <dd>パリィは判定がシビアで、予兆がないと初見では対応できません。動かないトラップにも未来位置予測で安定した予兆を出せるようにしています（<a href="#tech">詳細は技術解説を参照</a>）。</dd>
-              </div>
-              <div class="work-meta-full">
-                <dt>リンク</dt>
-                <dd class="tech-tags">
-                  <a class="tech-tag tech-tag--link" href="https://github.com/kd1381618/JUST-PARRY" target="_blank" rel="noopener">コード：GitHub</a>
-                  <a class="tech-tag tech-tag--link" href="https://drive.google.com/file/d/1myPBS-9FPGxnhHm9PJPbudWSM0M4AmlU/view?usp=sharing" target="_blank" rel="noopener">プレイ：Google Drive</a>
-                </dd>
-              </div>
-            </dl>
-            <div class="video-embed" data-youtube-id="U_Jz0VFF9j0">
-              <div class="video-placeholder">
-                動画準備中<br><span>この動画エリアの data-youtube-id=&quot;&quot; にYouTube動画IDを入力すると、ここに動画が表示されます。</span>
-              </div>
-            </div>
-          </div>
-        </article>
-
-      </div>
+  <!-- 2枚目 -->
+  <section class="slide">
+    <div class="stage">
+      <img src="images/just-parry-title.jpg" alt="JUST PARRY タイトル画面" style="left:50.8px;top:118.8px;width:352px;height:198px">
+      <img src="images/just-parry-play1.jpg" alt="JUST PARRY プレイ画面1" style="left:43.2px;top:327.6px;width:178.2px;height:99.9px">
+      <img src="images/just-parry-play2.jpg" alt="JUST PARRY プレイ画面2" style="left:232.2px;top:327.6px;width:178.2px;height:99.9px">
+      <div class="button" style="left:42.7px;top:479.8px;width:159.4px;height:31.2px"></div>
+      <div class="button" style="left:211.9px;top:479.8px;width:199px;height:31.2px"></div>
+      <p class="red bold" style="left:43.2px;top:40.9px;font-size:12px;letter-spacing:2px">WORKS</p>
+      <h2 class="serif bold" style="left:43.2px;top:68.94px;font-size:30px">制作作品</h2>
+      <h3 class="serif bold" style="left:432.05px;top:123.59px;font-size:21.98px">JUST PARRY</h3>
+      <p style="left:432.05px;top:159.27px;font-size:12.96px">敵の攻撃やトラップをパリィしながら自動で走り続ける</p>
+      <p style="left:432.05px;top:177.99px;font-size:12.96px">３Ｄパリィ×ランアクション。</p>
+      <p class="cyan bold" style="left:432.05px;top:202.86px;font-size:10.56px;letter-spacing:1px">制作期間・人数</p>
+      <p style="left:432.05px;top:224.02px;font-size:12.96px">約５ヶ月・個人開発（１人）</p>
+      <p class="cyan bold" style="left:432.05px;top:256.86px;font-size:10.56px;letter-spacing:1px">工夫したところ</p>
+      <p style="left:432.05px;top:278.35px;font-size:12.96px">パリィは判定がシビアで、予兆がないと初見では対応できませんが</p>
+      <p style="left:432.05px;top:296.79px;font-size:12.98px">動かないトラップにも未来位置予測で安定した予兆を出せるようにしています。</p>
+      <p style="left:432.05px;top:317.36px;font-size:12.96px">（詳細は技術解説を参照）。</p>
+      <p class="cyan bold" style="left:43.2px;top:463.5px;font-size:10.56px;letter-spacing:1px">リンク</p>
+      <p style="left:82.82px;top:490.6px;font-size:11.52px"><a href="https://github.com/kd1381618/JUST-PARRY" target="_blank" rel="noopener">コード：GitHub</a></p>
+      <p style="left:258.2px;top:490.6px;font-size:11.52px"><a href="https://drive.google.com/file/d/1myPBS-9FPGxnhHm9PJPbudWSM0M4AmlU/view?usp=sharing" target="_blank" rel="noopener">プレイ：Google Drive</a></p>
+      <p class="cyan bold" style="left:432.05px;top:347.3px;font-size:10.56px;letter-spacing:1px">プレイ動画</p>
+      <!-- プレイ動画：動画を変えるときは U_Jz0VFF9j0 を2か所とも書き換える -->
+      <a class="video" href="https://youtu.be/U_Jz0VFF9j0" target="_blank" rel="noopener" style="left:432.05px;top:364px;width:261.3px;height:147px"><img src="https://i.ytimg.com/vi/U_Jz0VFF9j0/hqdefault.jpg" alt="プレイ動画（YouTube）"></a>
+      <a class="hit" href="https://github.com/kd1381618/JUST-PARRY" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style="left:42.7px;top:479.8px;width:159.4px;height:31.2px"></a>
+      <a class="hit" href="https://drive.google.com/file/d/1myPBS-9FPGxnhHm9PJPbudWSM0M4AmlU/view?usp=sharing" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style="left:211.9px;top:479.8px;width:199px;height:31.2px"></a>
     </div>
   </section>
 
-  <!-- ============== TECH (技術解説) ============== -->
-  <section id="tech" class="section-pad">
-    <div class="wrap">
-      <div class="tech-intro">
-      <span class="eyebrow">Technical</span>
-      <h2 class="section-title">技術解説</h2>
-      </div>
-
-      <div class="tech-block-list">
-
-        <!-- ---- Block 1: 予測 ---- -->
-        <article class="tech-block">
-          <div class="tech-block-main">
-            <h3 class="tech-name">トラップの予兆</h3>
-            <p class="tech-summary"><strong>未来位置予測</strong>により、プレイヤーがトラップに触れる直前に予兆を出す仕組みを実装しました。</p>
-            <p class="tech-reason">トラップは敵と違って動かず、攻撃モーションもないため、接触するタイミングはプレイヤーの動き方次第で変わります。そこで、プレイヤーの未来位置を予測する方式にしました。</p>
-            <div class="tech-detail">
-              実際の移動処理を45フレーム分だけ空回しし、各フレームの座標を記録（図1）。<br>
-              トラップは自分の当たり判定をその各座標に当て、接触までの残りフレームを算出し、その残りフレームに応じてリングを生成（図2）。<br>
-              全トラップを調べる前に、予測経路を囲むボックスで候補を絞っています。
-            </div>
-          </div>
-          <div class="tech-figures">
-            <div class="tech-figure-block">
-              <img class="tech-figure" src="images/tech-predict-1.png" alt="予測経路のデバッグ表示">
-              <p class="tech-figure-caption">図1：予測経路のデバッグ表示</p>
-            </div>
-            <div class="tech-figure-block">
-              <img class="tech-figure" src="images/tech-predict-2.png" alt="シアン色のリングが縮んで接触を知らせている場面">
-              <p class="tech-figure-caption">図2：シアン色のリングが縮んで接触を知らせている場面</p>
-            </div>
-          </div>
-        </article>
-
-        <!-- ---- Block 2: 判定 ---- -->
-        <article class="tech-block">
-          <div class="tech-block-main">
-            <h3 class="tech-name">モデル形状からの当たり判定生成</h3>
-            <p class="tech-summary">モデルの辺を刻んだ点から<strong>「高さ→半径」の表</strong>を作り、球や箱では表せない形に合わせた判定を実装しました。</p>
-            <p class="tech-reason">パリィは一瞬の入力で成否が決まるため、判定の正確さが特に重要でした。</p>
-            <div class="tech-detail">
-              元のモデル（図1）の三角形の辺をたどって表面上の点を集め、高さで32区分に分けて区間ごとの最大半径を記録し、断面の表を作成（図2）。<br>
-              最初は頂点だけから判定を生成していましたが、筒状の胴体は上下2つの高さにしか頂点がなく、補間で内部の細い部品まで拾ってしまい、円柱のはずが円錐のような形になって胴体をすり抜けられる問題がありました。頂点ではなく辺を分割して走査する方式に変更し、解消しました。<br>
-              判定時はプレイヤーをローカル空間へ変換し、その高さの半径と比較。モデルを差し替えても判定コードの修正は不要です。
-            </div>
-          </div>
-          <div class="tech-figures">
-            <div class="tech-figure-block">
-              <img class="tech-figure" src="images/tech-shape-2.png" alt="実際のロケット">
-              <p class="tech-figure-caption">図1：実際のロケット</p>
-            </div>
-            <div class="tech-figure-block">
-              <img class="tech-figure" src="images/tech-shape-1.png" alt="判定の可視化（輪切りの円が縦に並んでロケットの形をなぞる）">
-              <p class="tech-figure-caption">図2：判定の可視化（輪切りの円が縦に並んでロケットの形をなぞる）</p>
-            </div>
-          </div>
-        </article>
-
-        <!-- ---- Block 3: ツール ---- -->
-        <article class="tech-block">
-          <div class="tech-block-main">
-            <h3 class="tech-name">オブジェクト配置エディタ</h3>
-            <p class="tech-summary"><strong>配置エディタ</strong>を実装し、敵とトラップの配置を再ビルド無しで調整できるようにしました。</p>
-            <p class="tech-reason">配置のたびにJSONファイルを直接開いて座標や回転を手入力していると膨大な時間がかかるため、このエディタを作成しました。</p>
-            <div class="tech-detail">
-              ゲーム中にオブジェクトを選択し、位置と回転をマウスで操作して（図1）、JSONファイルへ保存（図2）。<br>
-              起動時はそのJSONファイルを読んで生成するため、配置の変更にコードの修正もビルドも不要です。<br>
-              全4ステージ、270個のオブジェクトをこのツールで配置しました。
-            </div>
-          </div>
-          <div class="tech-figures">
-            <div class="tech-figure-block">
-              <img class="tech-figure" src="images/tech-editor-1.png" alt="エディタ画面（オブジェクト選択中）">
-              <p class="tech-figure-caption">図1：エディタ画面（オブジェクト選択中）</p>
-            </div>
-            <div class="tech-figure-block">
-              <img class="tech-figure tech-figure--contain" src="images/tech-editor-2.png" alt="保存されるJSONファイル">
-              <p class="tech-figure-caption">図2：保存されるJSONファイル</p>
-            </div>
-          </div>
-        </article>
-
-        <!-- ---- Block 4: 設計 ---- -->
-        <article class="tech-block">
-          <div class="tech-block-main">
-            <h3 class="tech-name">1つの定義から保存・読込・GUIを自動生成</h3>
-            <p class="tech-summary"><strong>テンプレートベースのVisitorパターン</strong>を用いて、1つの一覧からJSON入出力とImGuiの項目を自動生成する機能を作りました。</p>
-            <p class="tech-reason">このゲームはパリィの受付フレームや予兆の閃光を出すタイミングなど、調整すべきパラメータが多く、実際にプレイして手触りを確かめながら調整したかったため、このパラメータエディタを作成しました。</p>
-            <div class="tech-detail">
-              各クラスは調整値を Each() に1行ずつ並べるだけ（図2）。<br>
-              そこへ読込・保存・GUI描画（図1）の3つの処理を順に通すことで、同じ一覧から全てを生成。<br>
-              項目を増やす際の書き忘れが構造的に発生しません。
-            </div>
-          </div>
-          <div class="tech-figures">
-            <div class="tech-figure-block">
-              <img class="tech-figure tech-figure--contain tech-figure--tall" src="images/tech-imgui-1.png" alt="ImGuiの調整画面">
-              <p class="tech-figure-caption">図1：ImGuiの調整画面</p>
-            </div>
-            <div class="tech-figure-block">
-              <img class="tech-figure tech-figure--contain" src="images/tech-imgui-2.png" alt="Each() のコード">
-              <p class="tech-figure-caption">図2：Each() のコード</p>
-            </div>
-          </div>
-        </article>
-
-      </div>
-
-      <div class="tech-todo">
-        <h3 class="tech-todo-heading">今後の課題</h3>
-        <ul class="tech-todo-list">
-          <li>Playerクラスに移動・パリィ・アニメーションが同居しており長い。SonarQubeとSourceMonitorで複雑度を測り、高いメソッドから分割を進めている。</li>
-          <li>演出面が弱く、改善の余地がある（パリィの手応え、ゴール時）。パリィの手応えについては、ヒットストップを入れるとタイミングがずれてパリィをミスする原因になるため、ラジアルブラーなどの演出を取り入れたい。ゴール時はパーティクルを発生させるなど、達成感をより感じられる工夫をしたい。</li>
-        </ul>
-      </div>
-
+  <!-- 3枚目 -->
+  <section class="slide">
+    <div class="stage">
+      <div class="panel" style="left:42.7px;top:229.9px;width:447.4px;height:281.8px"></div>
+      <img src="images/trap-path-debug.jpg" alt="予測経路のデバッグ表示" style="left:571.57px;top:122.4px;width:286.07px;height:159.84px">
+      <img src="images/trap-sign-ring.jpg" alt="シアン色のリングが縮んで接触を知らせている場面" style="left:571.73px;top:318.24px;width:285.75px;height:159.84px">
+      <p class="red bold" style="left:43.2px;top:40.9px;font-size:12px;letter-spacing:2px">TECHNICAL</p>
+      <h2 class="serif bold" style="left:43.2px;top:68.94px;font-size:30px">トラップの予兆</h2>
+      <p style="left:43.2px;top:130.71px;font-size:13.56px"><span class="white bold" style="letter-spacing:0px">未来位置予測</span>により、プレイヤーがトラップに触れる直前に</p>
+      <p style="left:43.2px;top:150.87px;font-size:13.56px">予兆を出す仕組みを実装しました。</p>
+      <p class="muted" style="left:43.2px;top:176.22px;font-size:12.48px">トラップは敵と違って動かず、攻撃モーションもないため、</p>
+      <p class="muted" style="left:43.2px;top:194.94px;font-size:12.48px">接触するタイミングはプレイヤーの動き方次第で変わります。</p>
+      <p class="muted" style="left:43.2px;top:213.78px;font-size:12.48px">そこで、プレイヤーの未来位置を予測する方式にしました。</p>
+      <p style="left:61.2px;top:246.9px;font-size:11.54px">•</p>
+      <p style="left:75.24px;top:246.9px;font-size:11.54px">実際の移動処理を45フレーム分だけ空回しし、</p>
+      <p style="left:72.72px;top:268.63px;font-size:11.52px">各フレームの座標を記録（図1）。</p>
+      <p style="left:61.2px;top:316.4px;font-size:11.52px">•</p>
+      <p style="left:75.24px;top:316.4px;font-size:11.52px">トラップは自分の当たり判定をその各座標に当て、</p>
+      <p style="left:72.72px;top:338.24px;font-size:11.52px">接触までの残りフレームを算出し、</p>
+      <p style="left:72.72px;top:359.99px;font-size:11.52px">その残りフレームに応じてリングを生成（図2）。</p>
+      <p style="left:61.2px;top:403.68px;font-size:11.52px">•</p>
+      <p style="left:75.24px;top:403.68px;font-size:11.52px">全トラップを調べる前に、予測経路を囲むボックスで候補を絞る。</p>
+      <p class="muted" style="left:571.8px;top:286.37px;font-size:10.56px">図1：予測経路のデバッグ表示</p>
+      <p class="muted" style="left:571.8px;top:482.25px;font-size:10.56px">図2：シアン色のリングが縮んで接触を知らせている場面</p>
     </div>
   </section>
 
-  <!-- ============== その他個人制作 ============== -->
-  <section class="section-pad alt-bg">
-    <div class="wrap">
-      <div class="works-other">
-        <h3 class="works-subhead">その他個人制作</h3>
-        <div class="work-list">
-
-          <!-- ---- Work (solo) ---- -->
-          <article class="work-card">
-            <div class="work-media">
-              <img src="images/space-shooter-1.png" alt="SPACE BLITZ スクリーンショット1">
-              <img src="images/space-shooter-2.png" alt="SPACE BLITZ スクリーンショット2">
-            </div>
-            <div class="work-body">
-              <div class="work-head">
-                <h3>SPACE BLITZ</h3>
-              </div>
-              <p class="work-desc">特性の異なる武器を積んだ3種類の機体の中からひとつを選び、弾をばら撒く敵軍を突破していく2Dシューティング。</p>
-              <dl class="work-meta">
-                <div>
-                  <dt>制作期間・人数</dt>
-                  <dd>約1ヶ月／個人開発（1人）</dd>
-                </div>
-                <div class="work-meta-full">
-                  <dt>学んだこと</dt>
-                  <dd>Stateパターン</dd>
-                </div>
-              </dl>
-            </div>
-          </article>
-
-        </div>
-      </div>
+  <!-- 4枚目 -->
+  <section class="slide">
+    <div class="stage">
+      <div class="panel" style="left:42.7px;top:229.9px;width:447.4px;height:281.8px"></div>
+      <img src="images/rocket-model.jpg" alt="実際のロケット" style="left:572.04px;top:122.4px;width:285.11px;height:159.84px">
+      <img src="images/rocket-collision.jpg" alt="判定の可視化" style="left:572.2px;top:318.24px;width:284.79px;height:159.84px">
+      <p class="red bold" style="left:43.2px;top:40.9px;font-size:12px;letter-spacing:2px">TECHNICAL</p>
+      <h2 class="serif bold" style="left:43.2px;top:68.94px;font-size:30px">モデル形状からの当たり判定生成</h2>
+      <p style="left:43.2px;top:130.71px;font-size:13.56px">モデルの辺を刻んだ点から<span class="white bold" style="letter-spacing:0px">「高さ→半径」の表</span>を作り、</p>
+      <p style="left:43.2px;top:150.87px;font-size:13.56px">球や箱では表せない形に合わせた判定を実装しました。</p>
+      <p class="muted" style="left:43.2px;top:194.97px;font-size:12.48px">パリィは一瞬の入力で成否が決まるため、判定の正確さが特に重要でした。</p>
+      <p style="left:61.2px;top:246.9px;font-size:11.54px">•</p>
+      <p style="left:75.24px;top:246.9px;font-size:11.54px">元のモデル（図1）の三角形の辺をたどって表面上の点を集め、</p>
+      <p style="left:72.72px;top:268.63px;font-size:11.52px">高さで32区分に分けて区間ごとの最大半径を記録し、断面の表を作成（図2）</p>
+      <p style="left:61.2px;top:312.32px;font-size:11.52px">•</p>
+      <p style="left:75.24px;top:312.32px;font-size:11.52px">最初は頂点だけから判定を生成していましたが、筒状の胴体は</p>
+      <p style="left:72.72px;top:334.04px;font-size:11.52px">上下2つの高さにしか頂点がなく、補間で内部の細い部品まで拾ってしまい、</p>
+      <p style="left:72.72px;top:355.87px;font-size:11.54px">円柱のはずが円錐のような形になって胴体をすり抜けられる問題が発生。</p>
+      <p style="left:72.72px;top:377.74px;font-size:11.52px">頂点ではなく辺を分割して走査する方式に変更し、解消。</p>
+      <p style="left:61.2px;top:421.32px;font-size:11.52px">•</p>
+      <p style="left:75.24px;top:421.32px;font-size:11.52px">判定時はプレイヤーをローカル空間へ変換し、その高さの半径と比較。</p>
+      <p style="left:72.72px;top:443.14px;font-size:11.52px">モデルを差し替えても判定コードの修正は不要。</p>
+      <p class="muted" style="left:572.28px;top:286.37px;font-size:10.56px">図1：実際のロケット</p>
+      <p class="muted" style="left:572.28px;top:481.2px;font-size:10.56px">図2：判定の可視化（輪切りの円が縦に並んでロケットの形をなぞる）</p>
     </div>
   </section>
 
-  <!-- ============== その他チーム制作 ============== -->
-  <section class="section-pad alt-bg">
-    <div class="wrap">
-      <div class="works-other">
-        <h3 class="works-subhead">その他チーム制作</h3>
-        <div class="work-list">
-
-          <!-- ---- Work 2 (team) ---- -->
-          <article class="work-card">
-            <div class="work-media">
-              <img src="images/escape-lab-1.png" alt="Escape Lab スクリーンショット1">
-              <img src="images/escape-lab-2.png" alt="Escape Lab スクリーンショット2">
-            </div>
-            <div class="work-body">
-              <div class="work-head">
-                <h3>Escape Lab</h3>
-              </div>
-              <p class="work-desc">様々なギミックを通過し、ボスを倒すことを目的とした2Dアクションゲーム。</p>
-              <dl class="work-meta">
-                <div>
-                  <dt>制作期間・人数</dt>
-                  <dd>約1ヶ月／チーム制作（5人）</dd>
-                </div>
-                <div class="work-meta-full">
-                  <dt>担当</dt>
-                  <dd>ギミックの作成と配置、マップの配置</dd>
-                </div>
-                <div class="work-meta-full">
-                  <dt>学んだこと</dt>
-                  <dd>報連相の重要性、作業をまとめる統合担当の重要性を学んだ。</dd>
-                </div>
-              </dl>
-            </div>
-          </article>
-
-          <!-- ---- Work 3 (team) ---- -->
-          <article class="work-card">
-            <div class="work-media">
-              <img src="images/zombie-purge-1.png" alt="ZOMBIE PURGE タイトル画面">
-              <img src="images/zombie-purge-2.png" alt="ZOMBIE PURGE プレイ画面">
-            </div>
-            <div class="work-body">
-              <div class="work-head">
-                <h3>ZOMBIE PURGE</h3>
-              </div>
-              <p class="work-desc">迫りくるゾンビをレベルが上がるごとに強化される武器を駆使しながら倒し、生き残ることが目的の2Dヴァンサバライク。</p>
-              <dl class="work-meta">
-                <div>
-                  <dt>制作期間・人数</dt>
-                  <dd>3日／チーム制作（6人）</dd>
-                </div>
-                <div class="work-meta-full">
-                  <dt>担当</dt>
-                  <dd>武器の実装</dd>
-                </div>
-                <div class="work-meta-full">
-                  <dt>学んだこと</dt>
-                  <dd>タスク管理、実装の取捨選択を学んだ。</dd>
-                </div>
-              </dl>
-            </div>
-          </article>
-
-        </div>
-      </div>
+  <!-- 5枚目 -->
+  <section class="slide">
+    <div class="stage">
+      <div class="panel" style="left:42.7px;top:229.9px;width:447.4px;height:281.8px"></div>
+      <img src="images/editor-screen.jpg" alt="エディタ画面" style="left:572.31px;top:122.4px;width:284.58px;height:159.84px">
+      <img src="images/editor-json.jpg" alt="保存されるJSONファイル" style="left:648.23px;top:318.24px;width:132.74px;height:159.84px">
+      <p class="red bold" style="left:43.2px;top:40.9px;font-size:12px;letter-spacing:2px">TECHNICAL</p>
+      <h2 class="serif bold" style="left:43.2px;top:68.94px;font-size:30px">オブジェクト配置エディタ</h2>
+      <p style="left:43.2px;top:130.71px;font-size:13.56px"><span class="white bold" style="letter-spacing:0px">配置エディタ</span>を実装し、</p>
+      <p style="left:43.2px;top:150.87px;font-size:13.56px">敵とトラップの配置を再ビルド無しで調整できるようにしました。</p>
+      <p class="muted" style="left:43.2px;top:185.61px;font-size:12.48px">配置のたびにJSONファイルを直接開いて座標や回転を手入力していると</p>
+      <p class="muted" style="left:43.2px;top:204.33px;font-size:12.48px">膨大な時間がかかるため、このエディタを作成しました。</p>
+      <p style="left:61.2px;top:246.9px;font-size:11.54px">•</p>
+      <p style="left:75.24px;top:246.9px;font-size:11.54px">ゲーム中にオブジェクトを選択し、</p>
+      <p style="left:72.72px;top:268.63px;font-size:11.52px">位置と回転をマウスで操作して（図1）、JSONファイルへ保存（図2）。</p>
+      <p style="left:61.2px;top:312.32px;font-size:11.52px">•</p>
+      <p style="left:75.24px;top:312.32px;font-size:11.52px">起動時はそのJSONファイルを読んで生成するため、</p>
+      <p style="left:72.72px;top:334.04px;font-size:11.52px">配置の変更にコードの修正もビルドも不要。</p>
+      <p style="left:61.2px;top:377.74px;font-size:11.52px">•</p>
+      <p style="left:75.24px;top:377.74px;font-size:11.52px">全4ステージ、270個のオブジェクトをこのツールで配置。</p>
+      <p class="muted" style="left:572.38px;top:281.75px;font-size:10.56px">図1：エディタ画面（オブジェクト選択中）</p>
+      <p class="muted" style="left:653.57px;top:482.5px;font-size:10.56px">図2：保存されるJSONファイル</p>
     </div>
   </section>
 
-</main>
+  <!-- 6枚目 -->
+  <section class="slide">
+    <div class="stage">
+      <div class="panel" style="left:42.7px;top:229.9px;width:447.4px;height:281.8px"></div>
+      <img src="images/imgui-params.jpg" alt="ImGuiの調整画面" style="left:674.9px;top:122.4px;width:79.39px;height:159.84px">
+      <img src="images/each-code.jpg" alt="Each() のコード" style="left:544.23px;top:318.24px;width:340.75px;height:159.84px">
+      <p class="red bold" style="left:43.2px;top:40.9px;font-size:12px;letter-spacing:2px">TECHNICAL</p>
+      <h2 class="serif bold" style="left:43.2px;top:68.94px;font-size:30px">1つの定義から保存・読込・GUIを自動生成</h2>
+      <p style="left:43.2px;top:130.71px;font-size:13.56px"><span class="white bold" style="letter-spacing:0px">テンプレートベースのVisitorパターン</span>を用いて、1つの一覧からJSON入出力</p>
+      <p style="left:43.2px;top:150.87px;font-size:13.56px">とImGuiの項目を自動生成する機能とパラメータエディタを作成しました。</p>
+      <p class="muted" style="left:43.2px;top:185.61px;font-size:12.48px">パリィ受付フレームや予兆の閃光を出すタイミングなど、実際にプレイして</p>
+      <p class="muted" style="left:43.2px;top:204.33px;font-size:12.48px">手触りを確かめながら調整できるよう、パラメータエディタを作成しました。</p>
+      <p style="left:61.2px;top:246.9px;font-size:11.54px">•</p>
+      <p style="left:75.24px;top:246.9px;font-size:11.54px">各クラスは調整値を Each() に1行ずつ並べるだけ（図2）。</p>
+      <p style="left:61.2px;top:290.48px;font-size:11.52px">•</p>
+      <p style="left:75.24px;top:290.48px;font-size:11.52px">そこへ読込・保存・GUI描画（図1）の3つの処理を順に通すことで、</p>
+      <p style="left:72.72px;top:312.32px;font-size:11.52px">同じ一覧から全てを生成。</p>
+      <p style="left:61.2px;top:355.87px;font-size:11.54px">•</p>
+      <p style="left:75.24px;top:355.87px;font-size:11.54px">項目を増やす際の書き忘れが構造的に発生しない。</p>
+      <p class="muted" style="left:674.98px;top:282.81px;font-size:10.56px">図1：ImGuiの調整画面</p>
+      <p class="muted" style="left:544.3px;top:481.42px;font-size:10.56px">図2：Each() のコード</p>
+    </div>
+  </section>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <span>© 2026 Game Developer Portfolio</span>
-    <a href="#top">ページトップへ</a>
-  </div>
-</footer>
+  <!-- 7枚目 -->
+  <section class="slide">
+    <div class="stage">
+      <h2 class="serif cyan bold" style="left:43.2px;top:98.39px;font-size:27.96px">今後の課題</h2>
+      <p style="left:43.2px;top:181.43px;font-size:15.02px">–</p>
+      <p style="left:63.24px;top:181.43px;font-size:15.02px">Playerクラスに移動・パリィ・アニメーションが同居しており肥大化。SonarQubeとSourceMonitorを活用し、</p>
+      <p style="left:58.2px;top:213.49px;font-size:15px">複雑度が高いメソッドから分割を進めている。</p>
+      <p style="left:43.2px;top:277.44px;font-size:15px">–</p>
+      <p style="left:63.24px;top:277.44px;font-size:15px">演出面が弱く、改善の余地がある（パリィの手応え、ゴール時）。</p>
+      <p style="left:58.2px;top:309.51px;font-size:15px">パリィの手応えについては、ヒットストップを入れるとタイミングがずれてパリィをミスする原因になるため、</p>
+      <p style="left:58.2px;top:341.55px;font-size:15px">ラジアルブラーなどの演出を取り入れたい。</p>
+      <p style="left:58.2px;top:373.46px;font-size:15px">ゴール時はパーティクルを発生させるなど、達成感をより感じられる工夫をしたい。</p>
+    </div>
+  </section>
 
-<script src="script.js"></script>
+  <!-- 8枚目 -->
+  <section class="slide">
+    <div class="stage">
+      <img src="images/space-blitz-1.jpg" alt="SPACE BLITZ 画面1" style="left:81.12px;top:129.6px;width:327.37px;height:183.6px">
+      <img src="images/space-blitz-2.jpg" alt="SPACE BLITZ 画面2" style="left:80.63px;top:326.16px;width:328.35px;height:183.6px">
+      <p class="red bold" style="left:43.2px;top:40.9px;font-size:12px;letter-spacing:2px">WORKS</p>
+      <h2 class="serif bold" style="left:43.2px;top:68.94px;font-size:30px">その他個人制作</h2>
+      <h2 class="serif bold" style="left:478.85px;top:134.94px;font-size:24px">SPACE BLITZ</h2>
+      <p style="left:478.85px;top:180.87px;font-size:14.04px">特性の異なる武器を積んだ３種類の機体の中からひとつを選び、</p>
+      <p style="left:478.85px;top:202.72px;font-size:14.06px">弾をばら撒く敵軍を突破していく２Ｄシューティング。</p>
+      <p class="cyan bold" style="left:478.85px;top:234.42px;font-size:11.04px;letter-spacing:1px">制作期間・人数</p>
+      <p style="left:478.85px;top:259.42px;font-size:14.52px">約１ヶ月・個人開発（１人）</p>
+      <p class="cyan bold" style="left:478.85px;top:299.24px;font-size:11.04px;letter-spacing:1px">学んだこと</p>
+      <p style="left:478.85px;top:324.22px;font-size:14.52px">Stateパターン</p>
+    </div>
+  </section>
+
+  <!-- 9枚目 -->
+  <section class="slide">
+    <div class="stage">
+      <img src="images/escape-lab-1.jpg" alt="Escape Lab 画面1" style="left:81.6px;top:129.6px;width:326.4px;height:183.6px">
+      <img src="images/escape-lab-2.jpg" alt="Escape Lab 画面2" style="left:81.6px;top:326.16px;width:326.4px;height:183.6px">
+      <p class="red bold" style="left:43.2px;top:40.9px;font-size:12px;letter-spacing:2px">WORKS</p>
+      <h2 class="serif bold" style="left:43.2px;top:68.94px;font-size:30px">その他チーム制作</h2>
+      <h2 class="serif bold" style="left:478.85px;top:134.94px;font-size:24px">Escape Lab</h2>
+      <p style="left:478.85px;top:180.87px;font-size:14.04px">様々なギミックを通過し、</p>
+      <p style="left:478.85px;top:202.72px;font-size:14.06px">ボスを倒すことを目的とした２Ｄアクションゲーム。</p>
+      <p class="cyan bold" style="left:478.85px;top:234.42px;font-size:11.04px;letter-spacing:1px">制作期間・人数</p>
+      <p style="left:478.85px;top:259.42px;font-size:14.52px">約１ヶ月・チーム制作（５人）</p>
+      <p class="cyan bold" style="left:478.85px;top:299.24px;font-size:11.04px;letter-spacing:1px">担当</p>
+      <p style="left:478.85px;top:324.22px;font-size:14.52px">ギミックの作成と配置、マップの配置</p>
+      <p class="cyan bold" style="left:478.85px;top:364.08px;font-size:11.04px;letter-spacing:1px">学んだこと</p>
+      <p style="left:478.85px;top:396.25px;font-size:14.52px">報連相の重要性、作業をまとめる統合担当の重要性を学んだ。</p>
+    </div>
+  </section>
+
+  <!-- 10枚目 -->
+  <section class="slide">
+    <div class="stage">
+      <img src="images/zombie-purge-title.jpg" alt="ZOMBIE PURGE タイトル画面" style="left:81.6px;top:129.6px;width:326.4px;height:183.6px">
+      <img src="images/zombie-purge-play.jpg" alt="ZOMBIE PURGE プレイ画面" style="left:81.6px;top:326.16px;width:326.4px;height:183.6px">
+      <p class="red bold" style="left:43.2px;top:40.9px;font-size:12px;letter-spacing:2px">WORKS</p>
+      <h2 class="serif bold" style="left:43.2px;top:68.94px;font-size:30px">その他チーム制作</h2>
+      <h2 class="serif bold" style="left:478.85px;top:134.94px;font-size:24px">ZOMBIE PURGE</h2>
+      <p style="left:478.85px;top:180.87px;font-size:14.04px">迫りくるゾンビをレベルが上がるごとに強化される武器を</p>
+      <p style="left:478.85px;top:202.72px;font-size:14.06px">駆使しながら倒し、生き残ることが目的の２Ｄサバイバーライク。</p>
+      <p class="cyan bold" style="left:478.85px;top:234.42px;font-size:11.04px;letter-spacing:1px">制作期間・人数</p>
+      <p style="left:478.85px;top:259.42px;font-size:14.52px">３日・チーム制作（６人）</p>
+      <p class="cyan bold" style="left:478.85px;top:299.24px;font-size:11.04px;letter-spacing:1px">担当</p>
+      <p style="left:478.85px;top:324.22px;font-size:14.52px">武器の実装</p>
+      <p class="cyan bold" style="left:478.85px;top:364.07px;font-size:11.04px;letter-spacing:1px">学んだこと</p>
+      <p style="left:478.85px;top:389.05px;font-size:14.52px">タスク管理、実装の取捨選択を学んだ。</p>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
 </body>
 </html>

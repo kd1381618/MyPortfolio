@@ -1,78 +1,31 @@
-(function () {
-  "use strict";
+'use strict';
 
-  /* ---------- mobile menu toggle ---------- */
-  var navToggle = document.getElementById("navToggle");
-  var mobileMenu = document.getElementById("mobileMenu");
+// スライド（960×540）を画面の幅に合わせて拡大・縮小する
+const root = document.documentElement;
+function fit() {
+  root.style.setProperty('--scale', root.clientWidth / 960);
+}
+new ResizeObserver(fit).observe(root);
+fit();
 
-  if (navToggle && mobileMenu) {
-    navToggle.addEventListener("click", function () {
-      var open = mobileMenu.classList.toggle("open");
-      navToggle.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-
-    // Close the mobile menu once a link inside it is used.
-    mobileMenu.querySelectorAll("a").forEach(function (a) {
-      a.addEventListener("click", function () {
-        mobileMenu.classList.remove("open");
-        navToggle.setAttribute("aria-expanded", "false");
-      });
-    });
-  }
-
-  /* ---------- active nav link while scrolling ---------- */
-  var sections = Array.prototype.slice.call(document.querySelectorAll("main section[id]"));
-  var navAnchors = Array.prototype.slice.call(document.querySelectorAll('.nav-links a, .mobile-menu a'));
-
-  function setActive(id) {
-    navAnchors.forEach(function (a) {
-      var match = a.getAttribute("href") === "#" + id;
-      a.classList.toggle("active", match);
-    });
-  }
-
-  if ("IntersectionObserver" in window && sections.length) {
-    var observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        });
-      },
-      { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
-    );
-    sections.forEach(function (s) { observer.observe(s); });
-  }
-
-  /* ----------------------------------------------------------------
-     YouTube video embeds.
-
-     Each work card has a ".video-embed" block with a data-youtube-id
-     attribute, e.g.:
-
-       <div class="video-embed" data-youtube-id="dQw4w9WgXcQ">
-
-     Fill in the 11-character video ID from the YouTube URL
-     (https://www.youtube.com/watch?v=VIDEO_ID) and the placeholder
-     below is swapped for a real, responsive embed automatically.
-     Leave it empty to keep showing the "video coming soon" placeholder.
-  ---------------------------------------------------------------- */
-  document.querySelectorAll(".video-embed").forEach(function (el) {
-    var id = (el.getAttribute("data-youtube-id") || "").trim();
-    if (!id) return;
-
-    var wrap = document.createElement("div");
-    wrap.className = "video-frame-wrap";
-
-    var iframe = document.createElement("iframe");
-    iframe.src = "https://www.youtube.com/embed/" + encodeURIComponent(id);
-    iframe.title = "YouTube video player";
-    iframe.loading = "lazy";
-    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-    iframe.referrerPolicy = "strict-origin-when-cross-origin";
-    iframe.allowFullscreen = true;
-
-    wrap.appendChild(iframe);
-    el.innerHTML = "";
-    el.appendChild(wrap);
-  });
-})();
+// プレイ動画：枠をクリックしたら、その場で再生する
+// （PC上のファイルを直接開いたときと、スマホなどで枠が小さすぎるときはYouTubeを開く）
+const video = document.querySelector('.video');
+video.addEventListener('click', (event) => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (!location.protocol.startsWith('http') || video.getBoundingClientRect().width < 200) return;
+  event.preventDefault();
+  const id = new URL(video.href).pathname.slice(1);
+  const box = document.createElement('div');
+  box.className = 'video';
+  box.style.cssText = video.style.cssText;
+  const player = document.createElement('iframe');
+  player.src = `https://www.youtube.com/embed/${id}?autoplay=1`;
+  player.title = 'JUST PARRY プレイ動画';
+  player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  player.allowFullscreen = true;
+  player.referrerPolicy = 'strict-origin-when-cross-origin';
+  box.append(player);
+  video.replaceWith(box);
+  player.focus();
+});
